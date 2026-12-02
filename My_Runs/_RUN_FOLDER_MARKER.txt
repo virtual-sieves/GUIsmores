@@ -1,0 +1,2 @@
+GUIsmores run folder (version 1)
+This file marks the folder as the package run folder. The GUIsmores page looks for it to check that you chose the right folder. Please do not delete or rename it.

@@ -1,0 +1,35 @@
+# Run output: nothing you run belongs in the repository
+My_Runs/*
+!My_Runs/_RUN_FOLDER_MARKER.txt
+!My_Runs/README_My_Runs.txt
+**/Results/
+Rplots.pdf
+
+# Reports written by the launchers and validation scripts
+0_Check_R/check_report_*.txt
+3_Validation/*_report_*.txt
+3_Validation/*_summary_2026*.csv
+3_Validation/*_summary_2026*.xlsx
+3_Validation/*_pairs_*.csv
+3_Validation/*_work_*/
+3_Validation/PROBLEMS_*.txt
+
+# Spencer et al. (2017) material is not part of the project any more
+*[Ss]pencer*
+*[Ss]ingletary*
+*JonesLake*
+
+# Reports written by docs/maintainers/release_check.py
+docs/maintainers/release_check_report_*.txt
+
+# Personal settings
+R_PATH.txt
+
+# Editor, system and manuscript files
+.Rhistory
+.RData
+.Rproj.user/
+~$*
+Thumbs.db
+.DS_Store
+node_modules/

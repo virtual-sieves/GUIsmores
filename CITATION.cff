@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use GUIsmores, please cite it as below, and also cite the R packages that did the work (see START_HERE.txt)."
+title: "GUIsmores: GUI Simplification for Models Of Radioisotope-dated Environmental Samples"
+type: software
+version: 0.1.0
+# date-released: CONFIRM (YYYY-MM-DD of the GitHub release)
+authors:
+  - family-names: Lane
+    given-names: Chad
+    affiliation: "Department of Earth and Ocean Sciences, University of North Carolina Wilmington"
+    orcid: "https://orcid.org/0000-0001-8943-5379"
+    email: "lanec@uncw.edu"
+  - family-names: Bresnahan
+    given-names: Phil
+    affiliation: "Department of Earth and Ocean Sciences, University of North Carolina Wilmington"
+    # orcid: add here if Phil Bresnahan has one (optional)
+license: GPL-3.0-or-later
+repository-code: "https://github.com/virtual-sieves/GUIsmores"
+abstract: "A point-and-click front end for the R packages rbacon, clam, rplum, coffee, rice and rintcal. An Excel workbook is the input; a web page helps fill it in and check it; a launcher runs the models in R and writes results workbooks and figures."
+keywords:
+  - radiocarbon
+  - age-depth modeling
+  - 210Pb dating
+  - calibration
+  - graphical user interface
+  - R

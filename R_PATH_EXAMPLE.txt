@@ -1,0 +1,14 @@
+Using a particular version of R (optional)
+------------------------------------------
+Normally you do nothing: GUIsmores uses the newest R it finds on the computer.
+
+If several versions of R are installed and you want a particular one:
+  1. Make a copy of this file and name the copy  R_PATH.txt  (same folder as this file).
+  2. Open R_PATH.txt in Notepad, delete everything, and type ONE line: the folder of the R you want, for example
+         C:\Program Files\R\R-4.6.0
+     (or the full path of its Rscript.exe:  C:\Program Files\R\R-4.6.0\bin\Rscript.exe ).
+  3. Save and close. Every launcher in this package now uses that R.
+  4. Run 0_Check_R\0_CHECK_R.bat once, because each R version keeps its own set of packages.
+
+To go back to "newest R", delete R_PATH.txt.
+If the folder in R_PATH.txt does not exist, the launchers say so and look for R automatically.

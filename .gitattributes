@@ -1,0 +1,23 @@
+# Windows launchers must keep Windows line endings or cmd.exe can misread them
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Text files
+*.R text
+*.js text
+*.py text
+*.md text
+*.txt text
+*.json text
+*.css text
+*.cff text
+*.svg text
+
+# Binary files: never convert or diff
+*.xlsx binary
+*.png binary
+*.pdf binary
+
+# The built page is generated from 4_GUI/source; keep it out of language statistics
+4_GUI/GUIsmores.html linguist-generated
+4_GUI/source/exceljs.min.js linguist-vendored

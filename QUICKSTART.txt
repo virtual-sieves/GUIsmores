@@ -1,0 +1,149 @@
+GUIsmores QUICKSTART - for someone who has never used R
+=========================================================
+
+You do not need to know R, and you will never type R code. R is a free program that runs in the background. GUIsmores
+(the web page in the 4_GUI folder) helps you fill in an Excel workbook, and a double-click then hands that workbook to R.
+
+What you will do, once per computer (about 20 minutes, most of it waiting):
+  1. Install R.                                    (about 5 minutes)
+  2. Put this package in a folder with a short name. (1 minute)
+  3. Run the check, which installs the radiocarbon packages and tests them.  (5 to 15 minutes)
+Then, every time you want an age model:
+  4. Fill in the workbook with the page, 5. double-click the launcher, 6. look at the results.
+
+These instructions are for Windows (10 or 11). Mac and Linux notes are near the end.
+
+
+STEP 1. INSTALL R
+-----------------
+  a. In a web browser, go to  https://cran.r-project.org
+  b. Click "Download R for Windows", then "base", then the big link at the top, "Download R-x.y.z for Windows".
+     (x.y.z is the version number; take the newest one offered.)
+  c. Double-click the file you downloaded. Choose English if asked, then click Next on every screen. The default choices are right.
+     If Windows asks whether this app may make changes, click Yes. If it asks for an administrator password and your computer is
+     managed by your university or employer, ask your IT help desk to install "R for Windows" for you.
+  d. When it finishes, you are done. You do not need to open R. You do NOT need RStudio and you do NOT need Rtools.
+  Which version? GUIsmores was tested with R 4.6. A newer R usually works too. If your computer already has a much older R and the
+  check in step 3 fails, install the newest R (the old one can stay installed).
+  How do I know R is installed? Open the Start menu and type R: you should see an entry such as "R 4.6.0". Close it again.
+
+
+STEP 2. PUT THE PACKAGE IN A SENSIBLE PLACE
+-------------------------------------------
+  - If you received GUIsmores as a zip file, right-click it and choose "Extract All". Do not run anything from inside the zip.
+  - Move the extracted folder (the one containing START_HERE.txt) to a short path without spaces, for example  C:\GUIsmores
+  - Avoid OneDrive, Dropbox and Google Drive folders. Syncing can lock files while R is writing them.
+
+
+STEP 3. RUN THE CHECK (installs the packages)
+---------------------------------------------
+  a. Open the folder 0_Check_R and double-click 0_CHECK_R.bat.
+  b. Windows may show a blue box, "Windows protected your PC". Click "More info", then "Run anyway". (It is a plain text file of
+     commands that you can open in Notepad to read.) Security software may ask the same.
+  c. A black window opens. It shows which R it found, then downloads the packages (clam, rbacon, rplum, coffee, rice, rintcal and
+     helpers) from CRAN, the official R package site, into YOUR user folder. No administrator rights are needed, and nothing is
+     compiled. Leave the window open until it says "Finished". This needs an internet connection the first time only.
+  d. A file named check_report_<date and time>.txt appears in the same folder. Open it in Notepad and look for three things:
+       - Section 6: every package says "loads OK".
+       - Section 6b: your versions next to the tested ones. "DIFFERENT" is information, not an error (see the last part of this guide).
+       - Section 7: the three test runs say OK.
+     If all three look right, you are ready. If not, see "WHEN SOMETHING GOES WRONG" below.
+
+
+EVERY DAY USE
+-------------
+  4. Open 4_GUI\GUIsmores.html by double-clicking it (Chrome or Edge). It works offline and nothing is uploaded.
+     New to the page? Choose "Guide me (beginner)". "Example Lake" on the opening page is a good first run: it is filled in for you.
+     At the last step, choose the My_Runs folder of this package when asked. The page saves your workbook and a launcher there.
+  5. Open My_Runs, find your folder, and double-click Run_<name>.bat. A black window shows progress. Bacon can take several
+     minutes. Leave it open until it says Finished.
+  6. A Results folder appears next to your workbook: Excel results, figures (PNG and PDF), a Run_info sheet and a log.
+     In the page, the "Results" button shows them. The Run_info sheet records the R and package versions that made the results.
+     Keep it with your results. Journals and reviewers sometimes ask for it.
+  To run a workbook you made in Excel instead of in the page, double-click RUN_ANY_WORKBOOK.bat in the package folder.
+
+
+KEEPING R AND THE PACKAGES STEADY (version management)
+------------------------------------------------------
+Why this matters: radiocarbon age models are sensitive to how the software works, and package updates can change results or
+behavior. For a thesis, a paper or a long project it is better to stay on one set of versions until you finish.
+
+What GUIsmores was tested with
+    R 4.6  |  rbacon 4.0.1  |  clam 2.6.3  |  rplum 1.0.0  |  coffee 0.4.3  |  rice 2.3.0  |  rintcal 1.4.2
+Every run prints your versions at the top of the black window, and says so if any are different from these.
+
+Where the packages live
+  R keeps your packages in a "library" folder inside your user folder, usually
+      C:\Users\<you>\AppData\Local\R\win-library\4.6
+  The exact path is in section 6b of the check report. There is one library per R "minor" version: all of R 4.6.x share one,
+  and R 4.7 starts with an empty one.
+
+Rules that keep things steady
+  1. The check only installs packages that are MISSING. It never updates one that is already there.
+  2. Do not click "update" if R or any program offers to update packages in the middle of a project. Update between projects.
+  3. Never delete the library folder while a run is going.
+
+Having more than one version of R on the computer
+  Installing a new R does not remove the old one; they sit side by side (C:\Program Files\R\R-4.6.0, R-4.7.0, and so on).
+  GUIsmores uses the NEWEST R it finds. The black window says "Using R at: ..." and tells you when it chose among several.
+  To use a particular one instead:
+      1. In the package folder, find R_PATH_EXAMPLE.txt and make a copy of it named R_PATH.txt.
+      2. Open R_PATH.txt in Notepad, replace the text with the folder of the R you want, for example
+             C:\Program Files\R\R-4.6.0
+         and save. (One line, nothing else.) Delete R_PATH.txt to go back to "newest".
+  Remember that each R version has its own library: after pinning or installing a different R minor version, run
+  0_CHECK_R.bat again once so that R's library has the packages.
+
+Updating R or the packages safely
+  1. Before you update anything, back up your library: with R closed, copy the library folder (see above) and paste it beside
+     itself, then rename the copy, for example  4.6_backup_2026-10-20.  This is your way back.
+  2. Install the new R (step 1 above). Keep the old R installed for now.
+  3. Run 0_CHECK_R.bat again. Compare section 6b of the new report with the old one.
+  4. Run a workbook you already have results for (Example Lake is fine) and compare the new results with the old ones.
+     Small differences are normal for Bacon, rplum and coffee, which use random sampling; large ones deserve a question to the
+     person who helps you.
+  5. When you are satisfied, you can remove the old R (Windows Settings, Apps). Keep the backup folder until your project is done.
+  To go back after a package update that made things worse: close R, rename the current library folder (add "_new"), then
+  rename your backup copy to the original name.
+
+If you must report your versions (for a methods section)
+  Open the Run_info sheet of any results workbook: it lists the R version and each package version used for that run. The packages
+  to cite are in START_HERE.txt (CITING).
+
+
+MAC AND LINUX
+-------------
+  - The page (GUIsmores.html) works in any recent Chrome or Edge, on any system, and your workbook is a normal .xlsx file.
+  - The double-click launchers (.bat) are Windows only. GUIsmores has not been tested on Mac or Linux by its authors, so treat
+    this as experimental. Install R from https://cran.r-project.org, then open Terminal and, from the package folder, run
+         Rscript 0_Check_R/check_r.R 0_Check_R
+         Rscript 2_R_Wrappers/run_model.R 2_R_Wrappers /path/to/your_workbook.xlsx
+    Results appear in a Results folder beside the workbook, as on Windows. The page's "Save" step writes a Windows launcher you can
+    ignore; the saved .xlsx is the file you need.
+
+
+WHEN SOMETHING GOES WRONG
+-------------------------
+  "Could not find R"                    R is not installed, or is in an unusual place. Do step 1, or use R_PATH.txt (above).
+  The check says CRAN not reachable     The computer cannot download the packages: no internet, or a firewall or proxy. Try another
+                                        network, or ask your IT help desk to allow cran.r-project.org and cloud.r-project.org.
+  A package is MISSING or FAILS         Run 0_CHECK_R.bat again (it picks up where it stopped). If it still fails, send the report.
+  The black window closes at once       Open a Command Prompt in the folder and run the .bat from there so the window stays, or run it
+                                        again and read the message; most messages end with what to fix.
+  Windows or antivirus blocks the .bat  Choose "More info", "Run anyway", or ask IT to allow the package folder.
+  Strange errors about files            The path is too long, has spaces or special characters, or the folder is synced by a cloud drive.
+                                        Move the package to C:\GUIsmores (step 2).
+  Results are missing                   Look for PROBLEMS_<date>.txt in the Results folder: it says in plain words what to fix.
+
+  What to send when asking for help: the check_report file, or the text of the black window (click in it, press Ctrl+A, then
+  Ctrl+C, and paste into an email), or the run_log.txt in the Results folder. Send the one that matches what you were doing.
+
+
+WORDS YOU WILL SEE
+------------------
+  R            the free statistics program that does the calculations.
+  package      an add-on for R. clam, rbacon (Bacon), rplum, coffee, rice and rintcal are the packages GUIsmores uses.
+  CRAN         the official website that distributes R and its packages.
+  library      the folder where R keeps the packages you have installed.
+  workbook     the Excel (.xlsx) input file made with the page or the template.
+  launcher     the Run_<name>.bat file that starts R on your workbook.

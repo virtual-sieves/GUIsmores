@@ -1,0 +1,3173 @@
+{
+ "schema": "0.1-draft",
+ "order": [
+  "Dates",
+  "Structure",
+  "Model_options",
+  "Pb210",
+  "Strat",
+  "Rings",
+  "Tool_Calibrate",
+  "Tool_Convert",
+  "Tool_Overlap",
+  "Tool_Older_younger",
+  "Tool_Time_span",
+  "Tool_Combine",
+  "Tool_Contaminate",
+  "Tool_Muck",
+  "Tool_Push_normal",
+  "Tool_Reservoir",
+  "Tool_Sim_date",
+  "Tool_howmuchC14",
+  "Tool_Pool",
+  "Tool_Weighted_mean"
+ ],
+ "sheets": {
+  "Pb210": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 14,
+     "note": "Text. Unique."
+    },
+    {
+     "name": "Depth",
+     "req": true,
+     "width": 10,
+     "note": "Depth in Settings unit and position."
+    },
+    {
+     "name": "Thickness",
+     "req": true,
+     "width": 11,
+     "note": "Slice thickness, same unit as Depth."
+    },
+    {
+     "name": "Dry bulk density (g/cm3)",
+     "req": true,
+     "width": 14,
+     "note": "Dry sediment mass per volume of the slice, g/cm3 (a number above 0). If you only have mass depth (g/cm2): density = (mass depth at the bottom of the slice minus mass depth at its top) / slice thickness in cm. Example: a slice from 0.12 to 0.26 g/cm2 that is 1 cm thick has (0.26 - 0.12) / 1 = 0.14 g/cm3."
+    },
+    {
+     "name": "Pb-210 activity",
+     "req": true,
+     "width": 13,
+     "note": "Total Pb-210, in the unit chosen in Settings (Bq/kg)."
+    },
+    {
+     "name": "Pb-210 SD",
+     "req": true,
+     "width": 11,
+     "note": "One standard deviation, > 0."
+    },
+    {
+     "name": "Ra-226 activity",
+     "req": false,
+     "width": 13,
+     "note": "Optional; if used, fill for every row."
+    },
+    {
+     "name": "Ra-226 SD",
+     "req": false,
+     "width": 11,
+     "note": "Required when Ra-226 activity is filled."
+    }
+   ],
+   "lists": {}
+  },
+  "Strat": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique."
+    },
+    {
+     "name": "Position",
+     "req": true,
+     "width": 10,
+     "note": "Order down the sequence: topmost/youngest = lowest number, increasing downward (as coffee expects). It is an order number, not converted. Date rows sharing a position form a block of unknown order (not at the top or bottom, not beside a gap or an undated level)."
+    },
+    {
+     "name": "Row type",
+     "req": true,
+     "width": 15,
+     "note": "One of: Date, Undated level, Gap (exact), Gap (normal). The first and last row used must be Dates; an Undated level needs a Date above and below; a gap sits between two Dates. Gap (exact) forces them exactly that many years apart; Gap (normal) says the length is about the mean, give or take the standard deviation."
+    },
+    {
+     "name": "Age type",
+     "req": false,
+     "width": 10,
+     "note": "For Date rows: 14C BP, F14C, pMC, cal BP, b2k, C.E., B.C.E. Blank for the other row types."
+    },
+    {
+     "name": "Age",
+     "req": false,
+     "width": 10,
+     "note": "Date rows: the age. Gap (exact) rows: the gap length in years. Gap (normal) rows: the mean gap length in years."
+    },
+    {
+     "name": "Error",
+     "req": false,
+     "width": 10,
+     "note": "Date rows: 1 SD > 0. Gap (normal) rows: the standard deviation of the gap length in years (> 0). Blank for the other row types."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "14C-type Date rows only; blank = Settings default."
+    },
+    {
+     "name": "Include in model",
+     "req": true,
+     "width": 11,
+     "note": "Yes or No."
+    },
+    {
+     "name": "Reason if excluded",
+     "req": false,
+     "width": 24,
+     "note": "Required when No."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional."
+    },
+    {
+     "name": "Calendar age as cal BP (calculated)",
+     "req": false,
+     "width": 18,
+     "note": "Calculated by the sheet, do not edit. Calendar-scale ages converted to cal BP (before 1950 C.E.): C.E.: 1950 - year; B.C.E.: 1949 + year (no year 0); b2k: age - 50. 14C-type rows stay blank here."
+    }
+   ],
+   "lists": {
+    "Row type": [
+     "Date",
+     "Undated level",
+     "Gap (exact)",
+     "Gap (normal)"
+    ],
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC",
+     "cal BP",
+     "b2k",
+     "C.E.",
+     "B.C.E."
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Include in model": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "Rings": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique."
+    },
+    {
+     "name": "Ring number",
+     "req": true,
+     "width": 12,
+     "note": "Whole number: the tree ring counted from the innermost ring (0) outward. List the youngest (highest ring number) first; ring numbers must decrease down the sheet, each ring once. At least three rows."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C, pMC (tree rings are normally 14C)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "1 SD > 0."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = Settings default."
+    },
+    {
+     "name": "Include in model",
+     "req": true,
+     "width": 11,
+     "note": "Yes or No."
+    },
+    {
+     "name": "Reason if excluded",
+     "req": false,
+     "width": 24,
+     "note": "Required when No."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Include in model": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "Tool_Calibrate": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C or pMC (calendar ages are not calibrated; use Tool_Convert for calendar scales)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Shown in the Date_summary table; used to correct a 14C BP age only when its age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = already corrected to -25 per mil: used as entered. measured = the tool corrects it using d13C (required then). Blank = the Settings value."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ]
+   }
+  },
+  "Tool_Convert": {
+   "cols": [
+    {
+     "name": "Row ID",
+     "req": true,
+     "width": 16,
+     "note": "Any text label, unique within the sheet."
+    },
+    {
+     "name": "Value",
+     "req": true,
+     "width": 12,
+     "note": "The number to convert, on the scale named in From scale."
+    },
+    {
+     "name": "Error",
+     "req": false,
+     "width": 10,
+     "note": "Optional 1 standard deviation, same scale as Value. Blank = convert the value only. Not used by the two curve-based To scales."
+    },
+    {
+     "name": "From scale",
+     "req": true,
+     "width": 12,
+     "note": "14C BP, F14C, pMC, D14C, cal BP, C.E., B.C.E. (positive number) or b2k (years before 2000 C.E.). BP means years before 1950 C.E."
+    },
+    {
+     "name": "To scale",
+     "req": true,
+     "width": 22,
+     "note": "Any From scale of the same kind (14C BP, F14C, pMC and D14C convert among themselves; cal BP, C.E., B.C.E. and b2k among themselves), or: 14C age on the curve (calendar age to the calibration curve's 14C age), or cal BP (curve intercept) (14C age to every calendar age where the curve crosses it; not calibration, illustration only)."
+    },
+    {
+     "name": "Calendar age for D14C (cal BP)",
+     "req": false,
+     "width": 16,
+     "note": "Required for any row that converts to or from D14C: the sample's calendar age in cal BP (negative after 1950 C.E.)."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Only for the two curve-based To scales. Blank = the default curve in Settings."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "From scale": [
+     "14C BP",
+     "F14C",
+     "pMC",
+     "D14C",
+     "cal BP",
+     "C.E.",
+     "B.C.E.",
+     "b2k"
+    ],
+    "To scale": [
+     "14C BP",
+     "F14C",
+     "pMC",
+     "D14C",
+     "cal BP",
+     "C.E.",
+     "B.C.E.",
+     "b2k",
+     "14C age on the curve",
+     "cal BP (curve intercept)"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ]
+   }
+  },
+  "Tool_Overlap": {
+   "cols": [
+    {
+     "name": "Group",
+     "req": true,
+     "width": 18,
+     "note": "Rows with the same Group name are analyzed together as one comparison."
+    },
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C or pMC (calendar ages are not calibrated; use Tool_Convert for calendar scales)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Shown in the Date_summary table; used to correct a 14C BP age only when its age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = already corrected to -25 per mil: used as entered. measured = the tool corrects it using d13C (required then). Blank = the Settings value."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ]
+   }
+  },
+  "Tool_Older_younger": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C or pMC (calendar ages are not calibrated; use Tool_Convert for calendar scales)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Shown in the Date_summary table; used to correct a 14C BP age only when its age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = already corrected to -25 per mil: used as entered. measured = the tool corrects it using d13C (required then). Blank = the Settings value."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings."
+    },
+    {
+     "name": "Year of interest",
+     "req": true,
+     "width": 14,
+     "note": "The calendar year you want the probability for (number)."
+    },
+    {
+     "name": "Year scale",
+     "req": true,
+     "width": 12,
+     "note": "cal BP, C.E., B.C.E. (positive number, no year 0) or b2k."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ],
+    "Year scale": [
+     "cal BP",
+     "C.E.",
+     "B.C.E.",
+     "b2k"
+    ]
+   }
+  },
+  "Tool_Time_span": {
+   "cols": [
+    {
+     "name": "Group",
+     "req": true,
+     "width": 18,
+     "note": "Rows with the same Group name are analyzed together as one comparison."
+    },
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C or pMC (calendar ages are not calibrated; use Tool_Convert for calendar scales)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Shown in the Date_summary table; used to correct a 14C BP age only when its age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = already corrected to -25 per mil: used as entered. measured = the tool corrects it using d13C (required then). Blank = the Settings value."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings."
+    },
+    {
+     "name": "Order",
+     "req": true,
+     "width": 20,
+     "note": "Required on the FIRST row of each group: 'first row is older' (negative spans, where the second date would be older, are removed) or 'order unknown' (nothing is removed; the span can be negative). The second row: blank or the same."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ],
+    "Order": [
+     "first row is older",
+     "order unknown"
+    ]
+   }
+  },
+  "Tool_Combine": {
+   "cols": [
+    {
+     "name": "Group",
+     "req": true,
+     "width": 18,
+     "note": "Rows with the same Group name are analyzed together as one comparison."
+    },
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C or pMC (calendar ages are not calibrated; use Tool_Convert for calendar scales)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Shown in the Date_summary table; used to correct a 14C BP age only when its age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = already corrected to -25 per mil: used as entered. measured = the tool corrects it using d13C (required then). Blank = the Settings value."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ]
+   }
+  },
+  "Tool_Contaminate": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Any text label, unique within the sheet."
+    },
+    {
+     "name": "True age (14C BP)",
+     "req": true,
+     "width": 16,
+     "note": "The age the sample really has, in 14C years BP (can be negative for a post-bomb sample)."
+    },
+    {
+     "name": "True error (14C yr)",
+     "req": true,
+     "width": 16,
+     "note": "1 standard deviation of the true age in 14C years, 0 or more. Enter 0 for none."
+    },
+    {
+     "name": "Contamination (%)",
+     "req": true,
+     "width": 16,
+     "note": "How much of the carbon is contamination, as a PERCENT from 0 to 100 (5 means 5%, not 0.05)."
+    },
+    {
+     "name": "Contamination error (% points)",
+     "req": true,
+     "width": 18,
+     "note": "1 standard deviation of the contamination in percentage points, 0 or more. Enter 0 for none. With Monte Carlo and a value above 0 the contamination must be above 0 and below 100."
+    },
+    {
+     "name": "F14C of contaminant",
+     "req": true,
+     "width": 16,
+     "note": "F14C of the contaminating carbon: 1 = modern carbon, 0 = carbon with no 14C, or a value in between (0 or more)."
+    },
+    {
+     "name": "F14C error of contaminant",
+     "req": true,
+     "width": 18,
+     "note": "1 standard deviation of the contaminant's F14C, 0 or more. Enter 0 for none."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {}
+  },
+  "Tool_Muck": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Any text label, unique within the sheet."
+    },
+    {
+     "name": "Observed age (14C BP)",
+     "req": true,
+     "width": 18,
+     "note": "The 14C age that was measured, in 14C years BP."
+    },
+    {
+     "name": "Observed error (14C yr)",
+     "req": true,
+     "width": 18,
+     "note": "1 standard deviation of the observed age in 14C years, 0 or more. Enter 0 for none."
+    },
+    {
+     "name": "Target age (14C BP)",
+     "req": true,
+     "width": 18,
+     "note": "The 14C age the sample is believed to really have, in 14C years BP."
+    },
+    {
+     "name": "Target error (14C yr)",
+     "req": true,
+     "width": 18,
+     "note": "1 standard deviation of the target age in 14C years, 0 or more. Enter 0 for none."
+    },
+    {
+     "name": "Solve for",
+     "req": true,
+     "width": 18,
+     "note": "contamination % = how much contaminant (of the F14C you give) turns the target age into the observed age; fill 'F14C of contaminant' and its error, leave the two contamination columns blank. contaminant F14C = what F14C the contaminant needs if the contamination is the percent you give; fill 'Contamination (%)' and its error, leave the two F14C columns blank."
+    },
+    {
+     "name": "F14C of contaminant",
+     "req": false,
+     "width": 16,
+     "note": "Needed when Solve for = contamination %: 1 = modern carbon, 0 = carbon with no 14C, or in between (0 or more). Blank otherwise."
+    },
+    {
+     "name": "F14C error of contaminant",
+     "req": false,
+     "width": 18,
+     "note": "Needed when Solve for = contamination %: 1 sd, 0 or more (0 for none). Blank otherwise."
+    },
+    {
+     "name": "Contamination (%)",
+     "req": false,
+     "width": 16,
+     "note": "Needed when Solve for = contaminant F14C: a PERCENT above 0 and up to 100 (10 means 10%). Blank otherwise."
+    },
+    {
+     "name": "Contamination error (% points)",
+     "req": false,
+     "width": 18,
+     "note": "Needed when Solve for = contaminant F14C: 1 sd in percentage points, 0 or more (0 for none). Blank otherwise."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Solve for": [
+     "contamination %",
+     "contaminant F14C"
+    ]
+   }
+  },
+  "Tool_Push_normal": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "14C BP, F14C or pMC (calendar ages are not calibrated; use Tool_Convert for calendar scales)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Shown in the Date_summary table; used to correct a 14C BP age only when its age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = already corrected to -25 per mil: used as entered. measured = the tool corrects it using d13C (required then). Blank = the Settings value."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings."
+    },
+    {
+     "name": "Shift mean (years)",
+     "req": true,
+     "width": 14,
+     "note": "Average shift in calendar years, 0 or more. Which way it moves the date is set in Direction."
+    },
+    {
+     "name": "Shift SD (years)",
+     "req": true,
+     "width": 14,
+     "note": "1 standard deviation of the shift in calendar years, above 0."
+    },
+    {
+     "name": "Direction",
+     "req": true,
+     "width": 12,
+     "note": "older = the date is pushed to older calendar ages (shift added); younger = pushed to younger ages (shift subtracted). For an old-wood offset the event is younger than the wood, so choose younger."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ],
+    "Direction": [
+     "older",
+     "younger"
+    ]
+   }
+  },
+  "Tool_Reservoir": {
+   "cols": [
+    {
+     "name": "Site ID",
+     "req": true,
+     "width": 16,
+     "note": "Any text label, unique within the sheet."
+    },
+    {
+     "name": "Longitude (degrees east)",
+     "req": true,
+     "width": 16,
+     "note": "Decimal degrees, east positive and west negative, from -180 to 180 (for example -77.9 for Wilmington, NC)."
+    },
+    {
+     "name": "Latitude (degrees north)",
+     "req": true,
+     "width": 16,
+     "note": "Decimal degrees, north positive and south negative, from -90 to 90 (for example 34.2)."
+    },
+    {
+     "name": "Nearest shells",
+     "req": true,
+     "width": 14,
+     "note": "How many of the nearest shells in the database to use, a whole number of 2 or more (for example 25)."
+    },
+    {
+     "name": "Feeding",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list of the shells' feeding categories in the database. Blank = all shells. Shells with no usable error are always left out. Number of shells per category in rice 2.3.0 (before that): suspension 1283, unknown 293, deposit 178, carnivore 87, migratory 86, browser 54, herbivore 29, predator 22, filter 12, deposit/suspension 5, carnivore/scavenger 4, algal grazer 2, deposit/herbivore 2, commensalism 1, omnivore 1, scavenger 1. A small category may reach very far (see the distance warning)."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Feeding": [
+     "algal grazer",
+     "browser",
+     "carnivore",
+     "carnivore/scavenger",
+     "commensalism",
+     "deposit",
+     "deposit/herbivore",
+     "deposit/suspension",
+     "filter",
+     "herbivore",
+     "migratory",
+     "omnivore",
+     "predator",
+     "scavenger",
+     "suspension",
+     "unknown"
+    ]
+   }
+  },
+  "Tool_Sim_date": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Any text label, unique within the sheet. Used as the name of the simulated batch."
+    },
+    {
+     "name": "True calendar age",
+     "req": true,
+     "width": 16,
+     "note": "The calendar age the sample really has, on the scale named in Age scale."
+    },
+    {
+     "name": "Age scale",
+     "req": true,
+     "width": 12,
+     "note": "cal BP, C.E., B.C.E. (positive number, no year 0) or b2k."
+    },
+    {
+     "name": "Number of dates",
+     "req": true,
+     "width": 12,
+     "note": "How many dates to simulate at this age: a whole number from 1 to 1000. Each batch becomes a set of rows you can paste into Tool_Calibrate."
+    },
+    {
+     "name": "Lab error (per mil of F14C)",
+     "req": true,
+     "width": 18,
+     "note": "The laboratory's 1 standard deviation on the F14C scale, in PER MIL (2 means 0.002 of F14C, a typical AMS value). Above 0."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Blank = the default curve in Settings."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional override of the Settings value. Blank = use the Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional override (>= 0). Blank = use the Settings value."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age scale": [
+     "cal BP",
+     "C.E.",
+     "B.C.E.",
+     "b2k"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ]
+   }
+  },
+  "Tool_howmuchC14": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Any text label, unique within the sheet."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 12,
+     "note": "The age of the sample, on the scale named in Age type."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 12,
+     "note": "cal BP, C.E., B.C.E., b2k (the curve gives the 14C age), or 14C BP, or F14C."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Only for the calendar scales. Blank = the default curve in Settings."
+    },
+    {
+     "name": "Carbon weight (mg)",
+     "req": true,
+     "width": 14,
+     "note": "The weight of CARBON in the target, in mg, above 0 (a typical radiocarbon target holds about 1 mg of carbon)."
+    },
+    {
+     "name": "AMS 12C current (microamps)",
+     "req": true,
+     "width": 18,
+     "note": "The 12C beam current of the AMS in microamperes, above 0. rice assumes 25 for a graphite target; gas targets give a current 4 to 5 times lower."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "cal BP",
+     "C.E.",
+     "B.C.E.",
+     "b2k",
+     "14C BP",
+     "F14C"
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ]
+   }
+  },
+  "Tool_Pool": {
+   "cols": [
+    {
+     "name": "Group",
+     "req": true,
+     "width": 16,
+     "note": "Rows with the same Group name are combined. Use one group per sample (replicate measurements of the SAME sample only)."
+    },
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within its group."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "Radiocarbon age in 14C BP."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0."
+    },
+    {
+     "name": "Include",
+     "req": false,
+     "width": 10,
+     "note": "Yes or No. Blank = Yes."
+    },
+    {
+     "name": "Reason if excluded",
+     "req": false,
+     "width": 24,
+     "note": "Required when Include = No (for example: failed pretreatment)."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Include": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "Tool_Weighted_mean": {
+   "cols": [
+    {
+     "name": "Group",
+     "req": true,
+     "width": 16,
+     "note": "Rows with the same Group name are combined. Use one group per sample (replicate measurements of the SAME sample only)."
+    },
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within its group."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "Radiocarbon age in 14C BP."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0."
+    },
+    {
+     "name": "Include",
+     "req": false,
+     "width": 10,
+     "note": "Yes or No. Blank = Yes."
+    },
+    {
+     "name": "Reason if excluded",
+     "req": false,
+     "width": 24,
+     "note": "Required when Include = No (for example: failed pretreatment)."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Include": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "Dates": {
+   "cols": [
+    {
+     "name": "Lab ID",
+     "req": true,
+     "width": 16,
+     "note": "Text. Unique within the sheet. No commas or quotation marks."
+    },
+    {
+     "name": "Depth",
+     "req": true,
+     "width": 10,
+     "note": "Number >= 0, in the depth unit and position chosen in Settings."
+    },
+    {
+     "name": "Thickness",
+     "req": false,
+     "width": 11,
+     "note": "How far the dated sample reaches in depth (the thickness of a sediment slice, or the depth range a large macrofossil covers), same unit as Depth. Optional when Depth position (Settings) is mid; required when it is top or bottom, because the tool needs it to find the middle of the sample. clam also uses it when samples are thicker than 1 cm."
+    },
+    {
+     "name": "Age type",
+     "req": true,
+     "width": 10,
+     "note": "One of: 14C BP, F14C, pMC, cal BP, b2k, C.E., B.C.E. BP means years before 1950 C.E.; b2k means years before 2000 C.E.; C.E. and B.C.E. are calendar years (enter B.C.E. as a positive number, e.g. 700 for 700 B.C.E.). The tool converts calendar scales to cal BP (see the last column)."
+    },
+    {
+     "name": "Age",
+     "req": true,
+     "width": 10,
+     "note": "The age value on the scale named by Age type. 14C BP and cal BP: years before 1950 C.E. b2k: years before 2000 C.E. C.E./B.C.E.: the calendar year."
+    },
+    {
+     "name": "Error",
+     "req": true,
+     "width": 10,
+     "note": "One standard deviation, > 0, same units as Age."
+    },
+    {
+     "name": "d13C (per mil)",
+     "req": false,
+     "width": 12,
+     "note": "Optional. Stable carbon isotope ratio of the dated material, in per mil (VPDB). Shown in the Date_summary results table. Also used to correct a 14C BP age for isotopic fractionation, but only when this row's Age basis is measured (see Age basis)."
+    },
+    {
+     "name": "Age basis",
+     "req": false,
+     "width": 14,
+     "note": "Only for 14C BP rows. conventional = the age is already corrected to -25 per mil (the usual lab-reported age): used as entered. measured = not yet corrected: the tool applies the correction using d13C, which is then required. Blank = the 14C age basis in Settings. Must be blank (or conventional) for F14C, pMC and calendar rows."
+    },
+    {
+     "name": "Calibration curve",
+     "req": false,
+     "width": 18,
+     "note": "Only for 14C-type rows (14C BP, F14C, pMC). Blank = the default curve in Settings. Must be blank for cal BP, b2k, C.E. and B.C.E. rows."
+    },
+    {
+     "name": "Reservoir offset (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the core-wide value. Blank = use Settings value."
+    },
+    {
+     "name": "Reservoir offset SD (yr)",
+     "req": false,
+     "width": 14,
+     "note": "Optional per-date override of the core-wide value (>= 0). Blank = use Settings value."
+    },
+    {
+     "name": "Include in model",
+     "req": true,
+     "width": 11,
+     "note": "Yes or No. Required for every row."
+    },
+    {
+     "name": "Reason if excluded",
+     "req": false,
+     "width": 24,
+     "note": "Required when Include in model = No (e.g. reworked, contaminated)."
+    },
+    {
+     "name": "Material",
+     "req": false,
+     "width": 18,
+     "note": "Optional pick-list: wood, charcoal, plant macrofossil, shell, bulk sediment, other. Used for warnings (e.g. shell or bulk sediment with a terrestrial curve and no reservoir offset)."
+    },
+    {
+     "name": "Material detail",
+     "req": false,
+     "width": 22,
+     "note": "Free text; use it when Material = other, or for any extra detail."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 28,
+     "note": "Optional free text."
+    },
+    {
+     "name": "Calendar age as cal BP (calculated)",
+     "req": false,
+     "width": 18,
+     "note": "Calculated by the sheet, do not edit. Calendar-scale ages converted to cal BP (before 1950 C.E.): C.E.: 1950 - year; B.C.E.: 1949 + year (no year 0); b2k: age - 50. 14C-type rows stay blank here."
+    }
+   ],
+   "lists": {
+    "Age type": [
+     "14C BP",
+     "F14C",
+     "pMC",
+     "cal BP",
+     "b2k",
+     "C.E.",
+     "B.C.E."
+    ],
+    "Calibration curve": [
+     "IntCal20",
+     "IntCal13",
+     "IntCal09",
+     "IntCal04",
+     "IntCal98",
+     "Marine20",
+     "Marine13",
+     "Marine09",
+     "Marine04",
+     "Marine98",
+     "SHCal20",
+     "SHCal13"
+    ],
+    "Age basis": [
+     "conventional",
+     "measured"
+    ],
+    "Include in model": [
+     "Yes",
+     "No"
+    ],
+    "Material": [
+     "wood",
+     "charcoal",
+     "plant macrofossil",
+     "shell",
+     "bulk sediment",
+     "other"
+    ]
+   }
+  },
+  "Structure": {
+   "cols": [
+    {
+     "name": "Type",
+     "req": true,
+     "width": 12,
+     "note": "One of: Hiatus, Boundary, Slump."
+    },
+    {
+     "name": "Depth",
+     "req": true,
+     "width": 10,
+     "note": "Depth of the hiatus or boundary; for Slump, the top of the slumped section."
+    },
+    {
+     "name": "Depth bottom",
+     "req": false,
+     "width": 12,
+     "note": "Slump only: bottom of the slumped section. Blank for Hiatus and Boundary."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 30,
+     "note": "Optional free text."
+    }
+   ],
+   "lists": {
+    "Type": [
+     "Hiatus",
+     "Boundary",
+     "Slump"
+    ]
+   }
+  },
+  "Model_options": {
+   "cols": [
+    {
+     "name": "Model",
+     "req": true,
+     "width": 14,
+     "note": "Which model or tool the row is for. Pick from the list (the Parameter list then shows that model's options)."
+    },
+    {
+     "name": "Parameter",
+     "req": true,
+     "width": 18,
+     "note": "The option's name, as the R package spells it. Pick from the list; the definition is shown under the table."
+    },
+    {
+     "name": "Value",
+     "req": true,
+     "width": 12,
+     "note": "The value to use. A pick-list appears when the choices are fixed (for example Yes/No); otherwise type a number."
+    },
+    {
+     "name": "Unit",
+     "req": false,
+     "width": 14,
+     "note": "Only for values that carry a unit (cm or mm for thick, yr/cm for acc.mean, ...). Pick from the list; leave blank when the parameter has no unit."
+    },
+    {
+     "name": "Notes",
+     "req": false,
+     "width": 60,
+     "note": "Optional free text (your own comment)."
+    }
+   ],
+   "lists": {
+    "Model": [
+     "clam",
+     "Bacon",
+     "rplum",
+     "coffee (strat)",
+     "coffee (rings)",
+     "Calibrate",
+     "Pool",
+     "Weighted mean",
+     "Combine as one",
+     "Contaminate",
+     "Muck",
+     "Push normal",
+     "Sim date"
+    ]
+   }
+  }
+ },
+ "settings": [
+  [
+   "Schema version",
+   "0.1-draft",
+   "text",
+   "Do not edit. Software checks this value."
+  ],
+  [
+   "Core ID",
+   "MyCore",
+   "letters, digits, underscore; no spaces",
+   "Used for folder and file names (the R packages need a folder-safe name)."
+  ],
+  [
+   "Core name",
+   "My core name",
+   "free text",
+   "Shown in titles. Fictional examples say so here."
+  ],
+  [
+   "Depth unit",
+   "cm",
+   "cm or mm",
+   "Required. Applies to every depth in this workbook."
+  ],
+  [
+   "Depth position",
+   "mid",
+   "top, mid, bottom",
+   "Required. Where in each dated sample the Depth you typed was measured: at the top edge, the middle (mid) or the bottom edge of the depth range the sample covers. A sample can be a slice of sediment or a large macrofossil that stretches across several depths. If you have a single depth per date and are not sure, mid is the usual choice. The tool converts to cm at the middle of the sample and writes the conversion into Run info."
+  ],
+  [
+   "Default calibration curve",
+   "IntCal20",
+   "IntCal20, IntCal13, IntCal09, IntCal04, IntCal98, Marine20, Marine13, Marine09, Marine04, Marine98, SHCal20, SHCal13",
+   "Used for 14C-type rows whose own curve cell is blank. Required if any 14C-type row exists."
+  ],
+  [
+   "Post-bomb curve",
+   "none",
+   "none, NH1, NH2, NH3, SH1-2, SH3, Kure, Levin-Kromer_2004, Santos",
+   "Required. Use none only if no age is younger than 1950 C.E. (a negative 14C age needs one)."
+  ],
+  [
+   "Default reservoir offset (yr)",
+   0,
+   "number, years",
+   "Required (enter 0 for none). Per-date overrides go in the Dates sheet."
+  ],
+  [
+   "Default reservoir offset SD (yr)",
+   0,
+   "number >= 0, years",
+   "Required (enter 0 for none)."
+  ],
+  [
+   "Reference year for BP (fixed)",
+   "1950 C.E.",
+   "fixed in this version",
+   "Do not edit. cal BP and 14C BP are years before 1950 C.E. in every calculation (the calibration curves and packages use 1950). Data referenced to 2000 C.E. (b2k) must use Age type b2k."
+  ],
+  [
+   "B.C.E. year convention (fixed)",
+   "no year 0",
+   "fixed in this version",
+   "Do not edit. 1 B.C.E. = 1950 cal BP and 1 C.E. = 1949 cal BP (the historical calendar has no year 0), as in the rice package default."
+  ],
+  [
+   "Confidence interval (probability)",
+   0.95,
+   "number between 0 and 1",
+   "Required. 0.95 = 95% intervals."
+  ],
+  [
+   "14C age basis",
+   "conventional",
+   "conventional or measured",
+   "Required. conventional = 14C BP ages are already corrected for isotopic fractionation to d13C = -25 per mil (what labs usually report as the conventional age): used as entered. measured = ages are not corrected: the tool corrects each 14C BP age using its d13C (Dates sheet, required then): age_corrected = age - 8033 x 2 x ln(0.975 / (1 + d13C/1000)), about 16 yr per per mil away from -25; the error is unchanged. Use the d13C measured on the sample by IRMS, not the AMS value. F14C and pMC rows are taken as already corrected. Per-date override: Age basis column in Dates. Every correction is written into Run info and Dates_used."
+  ],
+  [
+   "Date summary error model",
+   "Normal",
+   "Normal or Student-t",
+   "Required. How the Date_summary table calibrates each date. Normal = Gaussian 14C error, as CALIB, OxCal and clam (use this to compare with published tables). Student-t = the heavier-tailed error model Bacon itself uses (a=3, b=4). For Bacon this only changes the summary table (Bacon always fits with its own Student-t model). For clam and coffee the same choice is also passed to the model, so the model and the table agree. Written into Run info."
+  ],
+  [
+   "Age model output depth minimum",
+   null,
+   "number (in your Depth unit), or blank",
+   "Blank = shallowest dated depth for Bacon and clam; 0 (the core surface) for rplum, where the Pb-210 sampling date is fixed at the surface. Stated in Run info. This is the depth range of the age table, not the graph axes (those are in the Figure settings)."
+  ],
+  [
+   "Age model output depth maximum",
+   null,
+   "number (in your Depth unit), or blank",
+   "Blank = deepest dated depth (stated in Run info). To get ages down to the bottom of the core, type the core's bottom depth."
+  ],
+  [
+   "Age model output depth step",
+   null,
+   "number > 0 (in your Depth unit), or blank",
+   "Blank = 1 cm (stated in Run info)."
+  ],
+  [
+   "Run clam",
+   "Yes",
+   "Yes or No",
+   "Required. A Yes needs the matching sheet(s) filled."
+  ],
+  [
+   "Run Bacon",
+   "Yes",
+   "Yes or No",
+   "Required. A Yes needs the matching sheet(s) filled."
+  ],
+  [
+   "Run rplum",
+   "No",
+   "Yes or No",
+   "Required. A Yes needs the matching sheet(s) filled."
+  ],
+  [
+   "Run coffee (strat)",
+   "No",
+   "Yes or No",
+   "Required. A Yes needs the matching sheet(s) filled."
+  ],
+  [
+   "Run coffee (rings)",
+   "No",
+   "Yes or No",
+   "Required. A Yes needs the matching sheet(s) filled."
+  ],
+  [
+   "Run tool Calibrate",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Convert",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Pool",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Weighted mean",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Overlap",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Older or younger",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Time span",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Combine as one",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Contaminate",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Muck",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Push normal",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Reservoir",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool Sim date",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Run tool howmuchC14",
+   "No",
+   "Yes or No",
+   "Required. A date tool: a Yes needs the matching Tool_ sheet filled (Tool_Calibrate, Tool_Convert, Tool_Pool, Tool_Weighted_mean, Tool_Overlap, Tool_Older_younger, Tool_Time_span, Tool_Combine, Tool_Contaminate, Tool_Muck, Tool_Push_normal, Tool_Reservoir, Tool_Sim_date, Tool_howmuchC14)."
+  ],
+  [
+   "Pb-210 sampling date (C.E.)",
+   null,
+   "decimal year, e.g. 2018.5",
+   "Required if Run rplum = Yes. The date the core was collected as a decimal year. If you only know the year, a mid-year value such as 2022.5 is a reasonable choice; the value used is written to Run info."
+  ],
+  [
+   "Pb-210 activity unit",
+   null,
+   "Bq/kg",
+   "Required if Run rplum = Yes. Bq/kg is the only unit this version accepts; convert other units first."
+  ],
+  [
+   "Pb-210 tail points for supported activity",
+   null,
+   "whole number, or blank",
+   "Blank = rplum estimates it from the deepest points; the choice is recorded in Run info."
+  ],
+  [
+   "Supported Pb-210 (Bq/kg)",
+   null,
+   "number > 0, or blank",
+   "Optional. Use this when you already know the supported Pb-210 (the part that is not from fallout), for example from a Ra-226 measurement on a few deep samples, and it is the same for the whole core. Enter it in Bq/kg and also fill the next row (its SD) and set Ra-226 case to 2. The tool then uses this one value as the Ra-226 (supported Pb-210) of every slice; your Pb210 sheet is not changed, and the value is written to Run info. Leave the Ra-226 columns of the Pb210 sheet blank when you use this (use one place or the other). Leave blank to use the deepest points of the profile (Ra-226 case 0) or a Ra-226 value on every slice (Ra-226 columns)."
+  ],
+  [
+   "Supported Pb-210 SD (Bq/kg)",
+   null,
+   "number > 0, or blank",
+   "Required when the row above is filled: the 1 standard deviation of the supported Pb-210, in Bq/kg."
+  ],
+  [
+   "Ra-226 case",
+   null,
+   "0 or 2",
+   "Where the supported Pb-210 (the part that is not from fallout) comes from. 0 = from the deepest points of this Pb-210 profile (no Ra-226 data; the tail-points row says how many points). 2 = from a Ra-226 value on every slice: either fill the Ra-226 columns of the Pb210 sheet on every row, or give one known value in the two 'Supported Pb-210' rows above (slower than 0). 1 is not available in this version. Required if Run rplum = Yes; must be 2 when Ra-226 data or a supported value are given."
+  ],
+  [
+   "Figure color preset",
+   "Default",
+   "Default, Color-blind safe, RGB (screen), CMYK (print), Grayscale",
+   "Colors of every figure. Default = blue, green and red as in earlier versions. Color-blind safe = the Okabe-Ito colors, with blue for included dates and orange for excluded ones (no red or green anywhere; distinguishable with the common kinds of color-blindness). Grayscale = for black-and-white printing. RGB (screen) = pure screen primaries (blue, red, green; vivid, for slides and monitors). CMYK (print) = the colors of the process inks (cyan, magenta, with a blue and a green) written as their on-screen RGB equivalents; the files are still RGB, so a print shop converts them. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure main color",
+   null,
+   "#RRGGBB, or blank",
+   "Overrides the preset's main color (the principal series: model bands, posterior fills, points). Blank = the preset's color. Example: #2171b5. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure accent color",
+   null,
+   "#RRGGBB, or blank",
+   "Overrides the preset's accent color (the second series: for example the 'older than' side of a date). Blank = the preset's color. The colors that carry meaning (excluded dates, probability ranges) come from the preset and are not changed here. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure background",
+   "white",
+   "white, light gray, dark, transparent",
+   "Background of the figure. Text and lines change color to stay readable. transparent = no background in the PDF and in the PNG (useful on slides); the text is dark. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure font",
+   "sans",
+   "sans, serif, mono",
+   "sans (Helvetica/Arial), serif (Times) or mono (Courier). The PDF uses the standard PDF fonts; the PNG uses the computer's matching font. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure text size",
+   "Normal",
+   "Small, Normal, Large, Extra large",
+   "Scales every piece of text in the figure: Small x0.85, Normal x1, Large x1.15, Extra large x1.3. Long titles and labels are shrunk automatically if they would run off the figure. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure shape",
+   "Standard",
+   "Standard, Wide, Square, Tall",
+   "Width and height relative to each figure's standard size: Standard 1 x 1; Wide 1.3 x 0.85; Square 0.8 x 1.2; Tall 0.7 x 1.45. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure width (cm)",
+   null,
+   "number (cm), or blank",
+   "Width of every figure the tool draws, in centimeters (for example 8.4 for one journal column, 17.5 for a full page; check your journal's author guidelines). Blank = each figure's standard size. The height follows, so the shape you chose stays; a legend moved under the plot adds its strip below. Text is scaled with the square root of the width ratio (a figure half as wide gets text about 70% as large; a 12 cm figure carries about 8 pt text), and Figure text size applies on top of that; a narrow figure still looks more crowded, so try Figure text size = Small below about 10 cm. Allowed from 6 to 100 cm. Not applied to the packages' own figures (the Bacon and rplum native figure, the clam and coffee native figures). Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure resolution (dpi)",
+   "180",
+   "150, 180, 300, 600",
+   "Dots per inch of the PNG (the PDF is vector and has no resolution). 180 = as in earlier versions; 300 for print; 600 makes large files. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure legend",
+   "in the plot",
+   "in the plot, under the plot, none",
+   "in the plot = each figure's own layout (the date-tool figures keep their legend in a strip under the panels). under the plot = the age-depth model legends move into a strip under the figure. none = no legend. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure age-depth axes",
+   "depth on y, age on x",
+   "depth on y, age on x, age on y, depth on x",
+   "Which variable goes on which axis of the age-depth figures this tool draws (Bacon, clam, rplum and coffee strat summary figures). depth on y, age on x = depth down the vertical axis (0 at the top), age left to right (the usual way). age on y, depth on x = age up the vertical axis, depth (or position) left to right. Not applied to the packages' own figures, and the date-panels layout 'beside the age-depth plot' needs the usual way (it is skipped, with a warning, when age is on y). Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure tick marks",
+   "outside",
+   "outside, inside, none",
+   "Direction of the tick marks on the age-depth figures and on the date-tool figures with an age axis (Calibrate, Pool, Combine as one, Overlap, Older or younger, Time span, Push normal, Sim date): outside the plot (as before), inside, or none (labels stay). Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure minor tick marks",
+   "No",
+   "No, Yes",
+   "Yes = draw unlabeled minor ticks: halfway between the labeled ones, or at the minor tick interval typed in the minor tick interval rows of the age and depth axes (same figures as Figure tick marks; not drawn when tick marks = none). Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure grid lines",
+   "none",
+   "none, light",
+   "light = faint grid lines at the labeled ticks of the same figures as Figure tick marks, drawn behind the data. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure age axis minimum (cal BP)",
+   null,
+   "number, or blank",
+   "Left end of the age axis (cal BP, years before 1950 C.E.) of the age-depth figures (Bacon, clam, rplum, coffee strat) and the cal BP figures of the date tools (Calibrate, Combine as one, Overlap, Older or younger, Push normal; every panel gets the same limits). Not used by Pool and Sim date (14C BP) or Time span (years). Blank = automatic, from the data. A value that cuts off data is allowed and is noted in Run info. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure age axis maximum (cal BP)",
+   null,
+   "number, or blank",
+   "Right end of the age axis (cal BP) of the same figures as the minimum. Blank = automatic. Must be greater than the minimum. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure age axis major tick interval (yr)",
+   null,
+   "number > 0, or blank",
+   "Distance between the labeled (major) ticks on the age axis, in years (for example 500). Blank = automatic ticks. The first tick is the first multiple of the interval inside the axis. Same figures as the minimum (cal BP axes only). Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure age axis minor tick interval (yr)",
+   null,
+   "number > 0, or blank",
+   "Distance between the unlabeled (minor) ticks on the age axis, in years (for example 100). Blank = automatic: halfway between the labeled ticks. Used only when Figure minor tick marks = Yes. Same figures as the minimum (cal BP axes only). Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure depth axis minimum (cm)",
+   null,
+   "number, or blank",
+   "Top end of the depth axis, in cm (0 = the core top; depth runs downward). Applies to the Bacon, clam and rplum age-depth figures. The coffee strat figure's position axis is not changed (its positions are as entered). Blank = automatic. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure depth axis maximum (cm)",
+   null,
+   "number, or blank",
+   "Bottom end of the depth axis, in cm. Blank = automatic. Must be greater than the minimum. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure depth axis major tick interval (cm)",
+   null,
+   "number > 0, or blank",
+   "Distance between the labeled (major) ticks on the depth axis, in cm (for example 25). Blank = automatic ticks. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure depth axis minor tick interval (cm)",
+   null,
+   "number > 0, or blank",
+   "Distance between the unlabeled (minor) ticks on the depth axis, in cm (for example 5). Blank = automatic: halfway between the labeled ticks. Used only when Figure minor tick marks = Yes. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure native date distributions",
+   "show",
+   "show, hide",
+   "Bacon and rplum age-depth figures only. show = the package's own figure keeps the calibrated-date distributions drawn on it (as before). hide = the distributions are not drawn there, which helps when a long core makes them needle-like; the model's gray-scale age-depth envelope, the best-age line and the axes stay. The clam figure draws no distributions of its own. Pair it with Figure date panels to still see every date's distribution. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure date panels",
+   "none",
+   "none, one per date, one per date with model",
+   "Bacon, clam and rplum. none = no extra figure. one per date = an extra figure (files ending _date_panels) with one panel per date, each on its own age axis, so no distribution is squeezed: the calibrated distribution, its 95% range bar and its weighted mean; excluded dates are drawn in the excluded color. one per date with model = the same, with the model's own age estimate at that date's depth added to each panel (Bacon and rplum: the model's age distribution at that depth; clam: its 95% interval and best age). More than 8 dates are split over several files (_p1, _p2, ...). If Figure age axis minimum or maximum is typed, the same limits are applied to every panel (which shares the axis again, so the distributions can look narrow again): leave those blank to keep each panel on its own axis. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ],
+  [
+   "Figure date panels layout",
+   "separate figure",
+   "separate figure, beside the age-depth plot, both",
+   "Only used when Figure date panels is not none. separate figure = the panels in their own figure (files ending _date_panels). beside the age-depth plot = one wide figure (files ending _age_depth_with_date_panels): the age-depth figure on the left and a column of panels on the right, each panel as near its date's depth as the others allow, joined to the date on the curve by a thin dotted line (dates close together in depth are spread apart; the line still marks the true depth). More than 12 dates are split by depth over several figures. both = both kinds of file. Optional: if this row is missing the default is used; the values used are written to Run info."
+  ]
+ ],
+ "readme": {
+  "intro": [
+   "This is the DRAFT input workbook layout for GUIsmores (GUI Simplification for Models Of Radioisotope-dated Environmental Samples). One workbook describes one core or site. The GUI will build and check this file; the R launchers will read it.",
+   "Fill the yellow-header columns first. Blank required cells are errors, not guesses. Optional columns have the stated default, which is recorded in Run info.",
+   "Only sheets for the models set to Yes in Settings need to be filled. Delete example rows before use."
+  ],
+  "info": [
+   [
+    "Settings",
+    "Core-wide choices (one row per setting). Edit the Value column only."
+   ],
+   [
+    "Dates",
+    "One row per dated depth (clam, Bacon, and the 14C dates for rplum). Include calendar-age anchors (surface, tephra, Pb-210 or Cs-137 ages) as cal BP, b2k, C.E. or B.C.E. rows."
+   ],
+   [
+    "Structure",
+    "Hiatuses, boundaries and slumped sections (optional)."
+   ],
+   [
+    "Model_options",
+    "Optional model settings in long form."
+   ],
+   [
+    "Pb210",
+    "Pb-210 measurements for rplum (only if Run rplum = Yes)."
+   ],
+   [
+    "Strat",
+    "Dates, undated levels and gaps (exact or normal) in stratigraphic order for coffee (only if Run coffee (strat) = Yes)."
+   ],
+   [
+    "Rings",
+    "Radiocarbon dates on tree rings of known spacing for coffee wiggle-matching (only if Run coffee (rings) = Yes)."
+   ],
+   [
+    "Tool_Calibrate",
+    "DATE TOOL. Calibrate any list of radiocarbon dates (only if Run tool Calibrate = Yes). No depth needed."
+   ],
+   [
+    "Tool_Convert",
+    "DATE TOOL. Convert values between 14C BP, F14C, pMC, D14C, cal BP, C.E., B.C.E. and b2k, and look up the calibration curve (only if Run tool Convert = Yes)."
+   ],
+   [
+    "Tool_Overlap",
+    "DATE TOOL. How much do the calibrated distributions of two or more dates overlap? One group per comparison (only if Run tool Overlap = Yes)."
+   ],
+   [
+    "Tool_Older_younger",
+    "DATE TOOL. Probability that each date is older, or younger, than a calendar year you name (only if Run tool Older or younger = Yes)."
+   ],
+   [
+    "Tool_Time_span",
+    "DATE TOOL. Time span between two dates, with both uncertainties. Exactly two dates per group (only if Run tool Time span = Yes)."
+   ],
+   [
+    "Tool_Combine",
+    "DATE TOOL. Combine dates of ONE short-lived event into a single distribution, after a chi-square consistency test. Use with care (only if Run tool Combine as one = Yes)."
+   ],
+   [
+    "Tool_Contaminate",
+    "DATE TOOL. What 14C age would a sample of a known true age show if it were contaminated with carbon of a known F14C? (only if Run tool Contaminate = Yes)."
+   ],
+   [
+    "Tool_Muck",
+    "DATE TOOL. Working backwards: how much contamination (or what contaminant F14C) turns a target age into the observed age? (only if Run tool Muck = Yes)."
+   ],
+   [
+    "Tool_Push_normal",
+    "DATE TOOL. Calibrate a date, then push it older or younger by a normally distributed number of years, for example an old-wood offset (only if Run tool Push normal = Yes)."
+   ],
+   [
+    "Tool_Reservoir",
+    "DATE TOOL. Marine reservoir offset (delta R) around a site: weighted mean of the nearest shells in the marine database that ships with rice (only if Run tool Reservoir = Yes)."
+   ],
+   [
+    "Tool_Sim_date",
+    "DATE TOOL. Simulate radiocarbon dates for a known calendar age, one batch per row (only if Run tool Sim date = Yes). Needs a seed in Model_options."
+   ],
+   [
+    "Tool_howmuchC14",
+    "DATE TOOL. How many 14C atoms are left in a sample of a given age and carbon weight, and how many an AMS would count per second (only if Run tool howmuchC14 = Yes)."
+   ],
+   [
+    "Tool_Pool",
+    "DATE TOOL. Chi-square consistency test and pooled age for replicate dates of the same sample (only if Run tool Pool = Yes)."
+   ],
+   [
+    "Tool_Weighted_mean",
+    "DATE TOOL. Weighted mean of 14C ages with its error, by group (only if Run tool Weighted mean = Yes). Same columns as Tool_Pool."
+   ]
+  ]
+ },
+ "fig": {
+  "presets": {
+   "Default": {
+    "main": "#2171b5",
+    "accent": "#cb181d",
+    "good": "#006400",
+    "bad": "#ff0000",
+    "pal": [
+     "#1b9e77",
+     "#d95f02",
+     "#7570b3",
+     "#e7298a",
+     "#66a61e",
+     "#e6ab02",
+     "#a6761d",
+     "#666666"
+    ],
+    "ramp": [
+     "#ffff00",
+     "#ff0000"
+    ],
+    "bad_name": "red"
+   },
+   "Color-blind safe": {
+    "main": "#56B4E9",
+    "accent": "#CC79A7",
+    "good": "#0072B2",
+    "bad": "#E69F00",
+    "pal": [
+     "#0072B2",
+     "#E69F00",
+     "#009E73",
+     "#CC79A7",
+     "#56B4E9",
+     "#D55E00",
+     "#F0E442",
+     "#999999"
+    ],
+    "ramp": [
+     "#F7F7B8",
+     "#0072B2"
+    ],
+    "bad_name": "orange"
+   },
+   "RGB (screen)": {
+    "main": "#0000FF",
+    "accent": "#FF0000",
+    "good": "#00B000",
+    "bad": "#FF0000",
+    "pal": [
+     "#0000FF",
+     "#FF0000",
+     "#00B000",
+     "#FF8000",
+     "#8000FF",
+     "#00B0B0",
+     "#B0B000",
+     "#808080"
+    ],
+    "ramp": [
+     "#FFFFB0",
+     "#0000FF"
+    ],
+    "bad_name": "red"
+   },
+   "CMYK (print)": {
+    "main": "#00AEEF",
+    "accent": "#EC008C",
+    "good": "#0072BC",
+    "bad": "#EC008C",
+    "pal": [
+     "#00AEEF",
+     "#EC008C",
+     "#8DC63F",
+     "#F7941D",
+     "#662D91",
+     "#00A99D",
+     "#C8B400",
+     "#58595B"
+    ],
+    "ramp": [
+     "#FFF6A0",
+     "#EC008C"
+    ],
+    "bad_name": "magenta"
+   },
+   "Grayscale": {
+    "main": "#404040",
+    "accent": "#8c8c8c",
+    "good": "#101010",
+    "bad": "#6e6e6e",
+    "pal": [
+     "#262626",
+     "#8c8c8c",
+     "#4d4d4d",
+     "#b3b3b3",
+     "#333333",
+     "#9e9e9e",
+     "#666666",
+     "#c8c8c8"
+    ],
+    "ramp": [
+     "#f0f0f0",
+     "#252525"
+    ],
+    "bad_name": "mid-gray"
+   }
+  },
+  "bg": {
+   "white": "#ffffff",
+   "light gray": "#e6e6e6",
+   "dark": "#1c1c1c",
+   "transparent": "transparent"
+  },
+  "fonts": [
+   "sans",
+   "serif",
+   "mono"
+  ],
+  "sizes": {
+   "Small": 0.85,
+   "Normal": 1.0,
+   "Large": 1.15,
+   "Extra large": 1.3
+  },
+  "shapes": {
+   "Standard": [
+    1,
+    1
+   ],
+   "Wide": [
+    1.3,
+    0.85
+   ],
+   "Square": [
+    0.8,
+    1.2
+   ],
+   "Tall": [
+    0.7,
+    1.45
+   ]
+  },
+  "dpis": [
+   "150",
+   "180",
+   "300",
+   "600"
+  ],
+  "legends": [
+   "in the plot",
+   "under the plot",
+   "none"
+  ],
+  "ticks": [
+   "outside",
+   "inside",
+   "none"
+  ],
+  "minor": [
+   "No",
+   "Yes"
+  ],
+  "grid": [
+   "none",
+   "light"
+  ],
+  "native": [
+   "show",
+   "hide"
+  ],
+  "orient": [
+   "depth on y, age on x",
+   "age on y, depth on x"
+  ],
+  "panels": [
+   "none",
+   "one per date",
+   "one per date with model"
+  ],
+  "layout": [
+   "separate figure",
+   "beside the age-depth plot",
+   "both"
+  ],
+  "axkeys": [
+   "Figure age axis minimum (cal BP)",
+   "Figure age axis maximum (cal BP)",
+   "Figure age axis major tick interval (yr)",
+   "Figure age axis minor tick interval (yr)",
+   "Figure depth axis minimum (cm)",
+   "Figure depth axis maximum (cm)",
+   "Figure depth axis major tick interval (cm)",
+   "Figure depth axis minor tick interval (cm)"
+  ]
+ },
+ "options": [
+  {
+   "model": "clam",
+   "tool": "clam",
+   "r": "clam::clam",
+   "params": [
+    {
+     "name": "type",
+     "definition": "REQUIRED, no default. The kind of age-depth curve: interpolation (straight lines between dates), polynomial, cubic spline, smooth spline or loess. Numbers 1 to 5 are also accepted.",
+     "units": [
+      ""
+     ],
+     "default": "(none: you must choose)",
+     "choices": [
+      "interpolation",
+      "polynomial",
+      "cubic spline",
+      "smooth spline",
+      "loess"
+     ],
+     "req": true,
+     "hint": ""
+    },
+    {
+     "name": "smooth",
+     "definition": "Smoothness. Polynomial: the degree (1 = straight line, 2 = quadratic...). Smooth spline: spar (clam default 0.3, larger = smoother). Loess: span (clam default 0.75, larger = smoother). Not allowed for interpolation or cubic spline.",
+     "units": [
+      ""
+     ],
+     "default": "clam's own default for the type",
+     "choices": [],
+     "req": false,
+     "hint": "number"
+    },
+    {
+     "name": "its",
+     "definition": "Number of random iterations used to build the confidence ranges (its).",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "clam's default",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 100 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "Random seed (whole number, 1 or more). Blank = generated and written to Run info.",
+     "units": [
+      ""
+     ],
+     "default": "generated",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 1 or more"
+    }
+   ]
+  },
+  {
+   "model": "Bacon",
+   "tool": "Bacon",
+   "r": "rbacon::Bacon",
+   "params": [
+    {
+     "name": "thick",
+     "definition": "Thickness of the sections the core is divided into for the model (Bacon's thick). Smaller = more detail but slower.",
+     "units": [
+      "cm",
+      "mm"
+     ],
+     "default": "5 cm",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "acc.shape",
+     "definition": "Shape of the gamma prior for the sediment accumulation rate (acc.shape). Higher = the prior is tighter around its mean.",
+     "units": [
+      ""
+     ],
+     "default": "1.5",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "acc.mean",
+     "definition": "Mean of the accumulation-rate prior, in years per cm (acc.mean). Use your best guess for how fast the sediment built up.",
+     "units": [
+      "yr/cm",
+      "yr/mm"
+     ],
+     "default": "20 yr/cm",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "mem.strength",
+     "definition": "Strength of the memory prior (mem.strength): how strongly the accumulation rate of one section depends on the one above. Higher = stronger.",
+     "units": [
+      ""
+     ],
+     "default": "10",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "mem.mean",
+     "definition": "Mean of the memory prior (mem.mean), between 0 and 1: the typical correlation between neighboring sections.",
+     "units": [
+      ""
+     ],
+     "default": "0.5",
+     "choices": [],
+     "req": false,
+     "hint": "between 0 and 1"
+    },
+    {
+     "name": "hiatus.mean",
+     "definition": "Mean length of the gap at a hiatus, in years (only used when the Structure sheet has a Hiatus row).",
+     "units": [
+      "yr"
+     ],
+     "default": "1000 yr",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "hiatus.shape",
+     "definition": "Shape of the prior for the gap length at a hiatus (only used when the Structure sheet has a Hiatus row).",
+     "units": [
+      ""
+     ],
+     "default": "0.5",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "ssize",
+     "definition": "Number of MCMC iterations kept (ssize). 2000 or more for real work; at least 100.",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "4000",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 100 or more"
+    },
+    {
+     "name": "burnin",
+     "definition": "Number of early iterations thrown away while the chain settles (burnin).",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "min(500, ssize)",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 0 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "Random seed. A whole number makes the run repeatable; blank = one is generated and written to Run info.",
+     "units": [
+      ""
+     ],
+     "default": "generated",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 1 or more"
+    }
+   ]
+  },
+  {
+   "model": "rplum",
+   "tool": "rplum",
+   "r": "rplum::Plum",
+   "params": [
+    {
+     "name": "thick",
+     "definition": "Thickness of the model sections (thick). Smaller = more detail but slower.",
+     "units": [
+      "cm",
+      "mm"
+     ],
+     "default": "1 cm",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "acc.shape",
+     "definition": "Shape of the accumulation-rate prior (acc.shape).",
+     "units": [
+      ""
+     ],
+     "default": "1.5",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "acc.mean",
+     "definition": "Mean of the accumulation-rate prior, years per cm (acc.mean).",
+     "units": [
+      "yr/cm",
+      "yr/mm"
+     ],
+     "default": "10 yr/cm",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "mem.strength",
+     "definition": "Strength of the memory prior (mem.strength).",
+     "units": [
+      ""
+     ],
+     "default": "10",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "mem.mean",
+     "definition": "Mean of the memory prior (mem.mean), between 0 and 1.",
+     "units": [
+      ""
+     ],
+     "default": "0.5",
+     "choices": [],
+     "req": false,
+     "hint": "between 0 and 1"
+    },
+    {
+     "name": "phi.shape",
+     "definition": "Prior shape of the Pb-210 influx phi (phi.shape).",
+     "units": [
+      ""
+     ],
+     "default": "2",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "phi.mean",
+     "definition": "Prior mean of the Pb-210 influx phi (phi.mean).",
+     "units": [
+      ""
+     ],
+     "default": "50",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "s.shape",
+     "definition": "Prior shape of the supported Pb-210 (s.shape).",
+     "units": [
+      ""
+     ],
+     "default": "5",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "s.mean",
+     "definition": "Prior mean of the supported Pb-210, in Bq/kg (s.mean).",
+     "units": [
+      ""
+     ],
+     "default": "10",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "Al",
+     "definition": "Smallest unsupported activity that can be told apart from zero (Al).",
+     "units": [
+      ""
+     ],
+     "default": "0.1",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "hiatus.max",
+     "definition": "Maximum hiatus length, uniform prior, in years (only used when the Structure sheet has a Hiatus row).",
+     "units": [
+      "yr"
+     ],
+     "default": "10000 yr",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "ssize",
+     "definition": "Number of MCMC iterations kept (ssize).",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "4000",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 100 or more"
+    },
+    {
+     "name": "burnin",
+     "definition": "Number of early iterations thrown away (burnin).",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "min(500, ssize)",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 0 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "Random seed; blank = generated and written to Run info.",
+     "units": [
+      ""
+     ],
+     "default": "generated",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 1 or more"
+    }
+   ]
+  },
+  {
+   "model": "coffee (strat)",
+   "tool": "coffee (strat)",
+   "r": "coffee::coffee",
+   "params": [
+    {
+     "name": "its",
+     "definition": "Number of MCMC iterations (its). At least 1000; 20000 or more for real work.",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "50000",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 1000 or more"
+    },
+    {
+     "name": "burnin",
+     "definition": "Stored iterations removed at the start (burnin).",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "100",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 0 or more"
+    },
+    {
+     "name": "thinning",
+     "definition": "Keep one stored iteration in every 'thinning'. Blank = coffee works it out from the chain's autocorrelation.",
+     "units": [
+      "",
+      "iterations"
+     ],
+     "default": "worked out by coffee",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 1 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "Random seed; blank = generated and written to Run info.",
+     "units": [
+      ""
+     ],
+     "default": "generated",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 1 or more"
+    }
+   ]
+  },
+  {
+   "model": "coffee (rings)",
+   "tool": "coffee (rings)",
+   "r": "coffee::rings",
+   "params": [
+    {
+     "name": "age.steps",
+     "definition": "Calendar-year step of the grid on which the match is calculated (age.steps).",
+     "units": [
+      "yr"
+     ],
+     "default": "1 yr",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "cutoff",
+     "definition": "Probabilities below this are dropped from the result (cutoff).",
+     "units": [
+      ""
+     ],
+     "default": "0.000001",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    },
+    {
+     "name": "times",
+     "definition": "How many standard deviations around the dates the calibration curve is searched (times).",
+     "units": [
+      ""
+     ],
+     "default": "3",
+     "choices": [],
+     "req": false,
+     "hint": "positive number"
+    }
+   ]
+  },
+  {
+   "model": "Calibrate",
+   "tool": "tool Calibrate",
+   "r": "rice::caldist / rintcal",
+   "params": [
+    {
+     "name": "figure_layout",
+     "definition": "How the calibrated dates are drawn: all on one shared age axis, or one small panel per date.",
+     "units": [
+      ""
+     ],
+     "default": "shared axis",
+     "choices": [
+      "shared axis",
+      "one panel per date"
+     ],
+     "req": false,
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "model": "Pool",
+   "tool": "tool Pool",
+   "r": "calculated by the tool",
+   "params": [
+    {
+     "name": "threshold",
+     "definition": "Chi-square p-value below which the dates are called inconsistent (not the same age).",
+     "units": [
+      "",
+      "p-value"
+     ],
+     "default": "0.05",
+     "choices": [],
+     "req": false,
+     "hint": "between 0 and 1"
+    }
+   ]
+  },
+  {
+   "model": "Weighted mean",
+   "tool": "tool Weighted mean",
+   "r": "calculated by the tool",
+   "params": [
+    {
+     "name": "threshold",
+     "definition": "Chi-square p-value below which the dates are called inconsistent (not the same age).",
+     "units": [
+      "",
+      "p-value"
+     ],
+     "default": "0.05",
+     "choices": [],
+     "req": false,
+     "hint": "between 0 and 1"
+    }
+   ]
+  },
+  {
+   "model": "Combine as one",
+   "tool": "tool Combine as one",
+   "r": "rice::combine / calibration",
+   "params": [
+    {
+     "name": "threshold",
+     "definition": "Chi-square p-value below which the dates are called inconsistent (not the same age).",
+     "units": [
+      "",
+      "p-value"
+     ],
+     "default": "0.05",
+     "choices": [],
+     "req": false,
+     "hint": "between 0 and 1"
+    }
+   ]
+  },
+  {
+   "model": "Contaminate",
+   "tool": "tool Contaminate",
+   "r": "rice::contaminate",
+   "params": [
+    {
+     "name": "monte_carlo",
+     "definition": "REQUIRED. Yes = rice's Monte Carlo (the uncertainties come from random draws). No = the plain formula, calculated by the tool.",
+     "units": [
+      ""
+     ],
+     "default": "(none: you must choose)",
+     "choices": [
+      "Yes",
+      "No"
+     ],
+     "req": true,
+     "hint": ""
+    },
+    {
+     "name": "iterations",
+     "definition": "Number of Monte Carlo draws. Required when monte_carlo = Yes.",
+     "units": [
+      "",
+      "draws"
+     ],
+     "default": "(none)",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 100 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "A whole number makes the draws repeatable; the word none = different every run. Required when monte_carlo = Yes.",
+     "units": [
+      ""
+     ],
+     "default": "(none)",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, or none"
+    }
+   ]
+  },
+  {
+   "model": "Muck",
+   "tool": "tool Muck",
+   "r": "rice::muck",
+   "params": [
+    {
+     "name": "monte_carlo",
+     "definition": "REQUIRED. Yes = rice's Monte Carlo. No = the plain formula, calculated by the tool.",
+     "units": [
+      ""
+     ],
+     "default": "(none: you must choose)",
+     "choices": [
+      "Yes",
+      "No"
+     ],
+     "req": true,
+     "hint": ""
+    },
+    {
+     "name": "iterations",
+     "definition": "Number of Monte Carlo draws. Required when monte_carlo = Yes.",
+     "units": [
+      "",
+      "draws"
+     ],
+     "default": "(none)",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, 100 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "A whole number makes the draws repeatable; the word none = different every run. Required when monte_carlo = Yes.",
+     "units": [
+      ""
+     ],
+     "default": "(none)",
+     "choices": [],
+     "req": false,
+     "hint": "whole number, or none"
+    }
+   ]
+  },
+  {
+   "model": "Push normal",
+   "tool": "tool Push normal",
+   "r": "rice::push.normal",
+   "params": [
+    {
+     "name": "draws",
+     "definition": "REQUIRED. Number of random draws per date.",
+     "units": [
+      "",
+      "draws"
+     ],
+     "default": "(none: you must set it)",
+     "choices": [],
+     "req": true,
+     "hint": "whole number, 1000 or more"
+    },
+    {
+     "name": "seed",
+     "definition": "REQUIRED. A whole number makes the run repeatable; the word none = different every run.",
+     "units": [
+      ""
+     ],
+     "default": "(none: you must set it)",
+     "choices": [],
+     "req": true,
+     "hint": "whole number, or none"
+    }
+   ]
+  },
+  {
+   "model": "Sim date",
+   "tool": "tool Sim date",
+   "r": "rice::sim.date",
+   "params": [
+    {
+     "name": "seed",
+     "definition": "REQUIRED. A whole number makes the simulated dates repeatable (row k uses seed + k - 1); the word none = different dates every run.",
+     "units": [
+      ""
+     ],
+     "default": "(none: you must set it)",
+     "choices": [],
+     "req": true,
+     "hint": "whole number, or none"
+    },
+    {
+     "name": "scatter",
+     "definition": "1 = draw the dates with their full uncertainty; 0 = no scatter (the expected age).",
+     "units": [
+      ""
+     ],
+     "default": "1",
+     "choices": [],
+     "req": false,
+     "hint": "0 or more"
+    },
+    {
+     "name": "error_multiplier",
+     "definition": "Multiplies the laboratory error before simulating. 1 = the laboratory error as given.",
+     "units": [
+      ""
+     ],
+     "default": "1",
+     "choices": [],
+     "req": false,
+     "hint": "above 0"
+    },
+    {
+     "name": "curve_error",
+     "definition": "Yes = the calibration curve's own uncertainty is included. No = the curve is treated as exact.",
+     "units": [
+      ""
+     ],
+     "default": "Yes",
+     "choices": [
+      "Yes",
+      "No"
+     ],
+     "req": false,
+     "hint": ""
+    }
+   ]
+  }
+ ],
+ "lists": {
+  "AGE_TYPES": [
+   "14C BP",
+   "F14C",
+   "pMC",
+   "cal BP",
+   "b2k",
+   "C.E.",
+   "B.C.E."
+  ],
+  "MATERIALS": [
+   "wood",
+   "charcoal",
+   "plant macrofossil",
+   "shell",
+   "bulk sediment",
+   "other"
+  ],
+  "CURVES": [
+   "IntCal20",
+   "IntCal13",
+   "IntCal09",
+   "IntCal04",
+   "IntCal98",
+   "Marine20",
+   "Marine13",
+   "Marine09",
+   "Marine04",
+   "Marine98",
+   "SHCal20",
+   "SHCal13"
+  ],
+  "FEEDING": [
+   "algal grazer",
+   "browser",
+   "carnivore",
+   "carnivore/scavenger",
+   "commensalism",
+   "deposit",
+   "deposit/herbivore",
+   "deposit/suspension",
+   "filter",
+   "herbivore",
+   "migratory",
+   "omnivore",
+   "predator",
+   "scavenger",
+   "suspension",
+   "unknown"
+  ],
+  "POSTBOMB": [
+   "none",
+   "NH1",
+   "NH2",
+   "NH3",
+   "SH1-2",
+   "SH3",
+   "Kure",
+   "Levin-Kromer_2004",
+   "Santos"
+  ],
+  "YESNO": [
+   "Yes",
+   "No"
+  ],
+  "AGE_BASIS": [
+   "conventional",
+   "measured"
+  ]
+ }
+}

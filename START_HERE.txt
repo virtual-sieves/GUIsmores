@@ -1,0 +1,53 @@
+GUIsmores  -  GUI Simplification for Models Of Radioisotope-dated Environmental Samples  (say: gooey s'mores)
+=====================================================================================================
+
+Version 0.1 (student prototype). It wraps Maarten Blaauw's R packages (clam, rbacon, rplum, coffee, rice, rintcal).
+An Excel workbook is the input; the page helps you fill it in and check it; a double-click runs the models in R.
+Nothing is uploaded anywhere. The only download is the R packages themselves, from CRAN, the first time you run.
+
+FIRST TIME ON A NEW COMPUTER (about 20 minutes, mostly waiting)
+
+ 1. R must be installed (a free program, https://cran.r-project.org). The package was tested with R 4.6; recent versions should work.
+    Never used R? QUICKSTART.txt (in this folder) walks through the installation click by click, and explains how to keep R and the
+    packages on steady versions. If you are not sure R is installed, do step 2 first: it tells you.
+ 2. Open the folder 0_Check_R and double-click 0_CHECK_R.bat.
+    It looks for R, installs the radiocarbon packages for you (no administrator rights needed) and runs three tiny test runs.
+    If Windows shows a blue "protected your PC" box: More info, then Run anyway.
+    When it says Finished, a file check_report_<date>.txt appears in that folder.
+ 3. Open the folder 4_GUI and double-click GUIsmores.html (Chrome or Edge).
+    Choose "Guide me (beginner)", or pick a worked example from the opening page ("Example Lake" is a good first one).
+ 4. On the last step ("Save and run"), click "Choose the My_Runs folder" and pick the My_Runs folder in this package.
+    The page saves your workbook and a launcher called Run_<name>.bat there.
+ 5. Double-click Run_<name>.bat (in My_Runs). A black window shows progress; Bacon can take several minutes.
+ 6. When it finishes, a Results folder appears beside the workbook, with one subfolder per run:
+    a results workbook (Excel), figures (PNG and PDF), a Run_info sheet and a log. In the page, the "Results" button shows them.
+
+IF SOMETHING GOES WRONG
+ - Do not worry: a message in the black window or a PROBLEMS_<date>.txt file in Results says what to fix, in plain words.
+ - Keep the black window open and copy its text, or keep the files in the Results folder, and send them to whoever helps you.
+ - Keep this package in a folder with a short path and no spaces (for example C:\GUIsmores). Avoid OneDrive-synced folders.
+
+WHAT IS IN THE FOLDERS
+ 0_Check_R         the R check (step 2)
+ 1_Input_Contract  the blank Excel template and the layout description (the worked examples are one click in the page)
+ 2_R_Wrappers      the R code that does the work, RUN_MODEL.bat (the generic runner) and README_RUN.txt
+ 3_Validation      the check of the age models against the R packages' own functions (VALIDATE_AGEMODELS.bat), the check of the young-date
+                   calibration against rice (VALIDATE_CUT.bat), and the result table (GUIsmores_vs_plainR_validation_table.xlsx); each .bat
+                   writes a report file in the same folder
+ 4_GUI             the page (GUIsmores.html), README_GUI.txt (how to use it) and the logo
+ My_Runs           your workbooks, launchers and results live here
+ RUN_ANY_WORKBOOK.bat   double-click to run any saved workbook without the page
+QUICKSTART.txt         step-by-step guide for a first-time user, with R installation and version management
+KNOWN_LIMITS.txt       what this version does not do yet
+R_PATH_EXAMPLE.txt     optional: how to make the launchers use one particular installed version of R
+
+CITING
+ Please cite the R packages that did the work (the Run_info sheet of each results workbook lists the versions) and the model papers:
+  Bacon (rbacon): Blaauw M, Christen JA (2011) Flexible paleoclimate age-depth models using an autoregressive gamma process. Bayesian Analysis 6(3): 457-474. https://doi.org/10.1214/11-BA618
+  clam: Blaauw M (2010) Methods and code for 'classical' age-modelling of radiocarbon sequences. Quaternary Geochronology 5(5): 512-518. https://doi.org/10.1016/j.quageo.2010.01.002
+  rplum: Aquino-Lopez MA, Blaauw M, Christen JA, Sanderson NK (2018) Bayesian analysis of 210Pb dating. Journal of Agricultural, Biological and Environmental Statistics 23(3): 317-333. https://doi.org/10.1007/s13253-018-0328-7
+  coffee: Blaauw M, Aquino-Lopez MA, Christen JA (2024) Modelling chronologically ordered radiocarbon dates in R. Radiocarbon. https://doi.org/10.1017/RDC.2024.56
+  rice: Blaauw M. rice: Radiocarbon Equations. https://doi.org/10.32614/CRAN.package.rice . Supporting paper: Blaauw M, Reimer PJ (2026) An open-source toolkit for radiocarbon dating and calibration. Radiocarbon. https://doi.org/10.1017/RDC.2026.10221
+  rintcal: Blaauw M. rintcal: Radiocarbon Calibration Curves. https://doi.org/10.32614/CRAN.package.rintcal
+  Calibration curves: IntCal20 (Reimer et al. 2020, Radiocarbon 62(4): 725-757, https://doi.org/10.1017/RDC.2020.41); Marine20 (Heaton et al. 2020, Radiocarbon 62(4): 779-820, https://doi.org/10.1017/RDC.2020.68); SHCal20 (Hogg et al. 2020, Radiocarbon 62(4): 759-778, https://doi.org/10.1017/RDC.2020.59).
+ For the exact text and year of a package, type citation("rice") (or the other package name) in R.

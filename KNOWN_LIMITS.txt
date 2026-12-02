@@ -1,0 +1,36 @@
+GUIsmores version 0.1 - what this version does not do yet
+==========================================================
+Tested on one Windows computer with R 4.6.0, rbacon 4.0.1, clam 2.6.3, rplum 1.0.0, coffee 0.4.3, rice 2.3.0 and rintcal 1.4.2.
+coffee 0.5.0 and rice 2.4.1 were also checked on 2026-12-01 (coffee comparison and young-date check, same results); rbacon, clam and rplum were not retested on other versions.
+The list is kept short and plain; README_RUN.txt (2_R_Wrappers) has the full details.
+
+Checks done so far
+ - The age models (Bacon, clam, rplum, coffee strat and rings) were run on the example cores that ship with the R packages, once by calling
+   the package directly and once through GUIsmores, with the same seed. 15 of 16 cases give identical tables; the 16th (gaps_example
+   as shipped, which has a gamma gap) is not supported. See 3_Validation\GUIsmores_vs_plainR_validation_table.xlsx.
+ - These checks show that GUIsmores passes the data and settings to the packages unchanged and reports their results unchanged. They are
+   not a test of the packages' own statistics.
+ - The date tools (Calibrate, Convert, Pool, Weighted mean, Overlap, Older or younger, Time span, Combine as one, Contaminate, Muck,
+   Push normal, Reservoir, Sim date, howmuchC14) were compared with direct calls to rice.
+
+Not supported or limited in this version
+ - coffee (strat): exact and normal gaps only; gamma and uniform gaps are not supported. Dates may share a position (a block), but not at
+   the top or bottom of the sequence or beside a gap. The first and last row used must be dates.
+ - coffee (rings): one calibration curve for the whole tree, at least three rings, no post-bomb ring ages. A post-bomb curve chosen in
+   Settings is not passed to the tree-ring match (a warning says so).
+ - rplum: calibration curves IntCal20, Marine20 and SHCal20 only; no slump rows; a Core ID must not be HP1C or LL14. A hiatus has not been
+   run for real.
+ - clam: one calibration curve per run, no reservoir offset SD above 0, no Boundary rows, no loess with a hiatus (limits of clam itself).
+ - Bacon: IntCal20, Marine20 and SHCal20 together plus at most one older curve; older curves are untested on real runs.
+ - Post-bomb curves: only NH1, NH2, NH3, SH1-2 and SH3 can be chosen. With Bacon the post-bomb curve is attached to IntCal20 and SHCal20 only.
+ - A date that lies beyond the young end of its calibration curve is cut off at the end of the curve by GUIsmores (as clam does) unless more
+   than half of its probability lies at the curve end, or its age is more than 2 standard deviations from every point of the curve; that date then stays
+   uncalibrated in the date table and says so. Bacon, clam and rplum
+   still use the date in their own models as they normally would.
+ - Short package-default chains in coffee give effective-sample-size warnings; raise 'Number of MCMC iterations (its)' in Model_options.
+
+Not yet done
+ - Mac and Linux launchers (only the Windows .bat launchers exist; the R code itself is not Windows-specific).
+ - A first run on a computer with no R installed, following QUICKSTART.txt, has not been done yet; please report anything that is unclear.
+ - The text on the Guide_draft sheet of each results workbook is a draft.
+ - Few real research cores have been run so far (the packages' own example cores were used for the checks).
