@@ -5,8 +5,9 @@ GUI Simplification for Models Of Radioisotope-dated Environmental Samples
 WHAT THIS DOES
 Reads an input workbook (.xlsx made from the template in 1_Input_Contract), checks it strictly,
 runs the models set to Yes in the workbook's Settings sheet, and writes a Results folder beside
-the workbook. Version 0 runs Bacon, clam, rplum and coffee (sequence and tree rings), plus the first four date tools
-(Calibrate, Convert, Pool, Weighted mean) and four comparison tools (Overlap, Older or younger, Time span, Combine as one).
+the workbook. Version 0.1 runs Bacon, clam, rplum and coffee (sequence and tree rings), plus fourteen date tools:
+Calibrate, Convert, Pool, Weighted mean, Overlap, Older or younger, Time span, Combine as one, Contaminate, Muck, Push normal,
+Reservoir, Sim date and howmuchC14.
 
 HOW TO RUN (Windows)
 1. Double-click RUN_MODEL.bat.

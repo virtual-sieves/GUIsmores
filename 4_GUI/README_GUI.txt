@@ -1,5 +1,5 @@
-GUIsmores - first prototype (v0)
-================================
+GUIsmores - how to use the page (version 0.1)
+=============================================
 GUI Simplification for Models Of Radioisotope-dated Environmental Samples (pronounced "gooey s'mores").
 Open GUIsmores.html by double-clicking it (Chrome or Edge recommended). It works offline; nothing is uploaded.
 The title bar shows a build stamp. After an update, reload with Ctrl+F5 so the page you see is the new one.
@@ -7,11 +7,13 @@ The title bar shows a build stamp. After an update, reload with Ctrl+F5 so the p
 New to R? Open QUICKSTART.txt in the package folder (installing R, the one-time check, keeping versions steady). The opening page also has a
 "First time on this computer?" panel.
 
-Four ways in:
-  Guide me (beginner)   five steps: what you want to do, settings, your data, check, save and run.
-  I know what I need    the tool list on the left; each tool has a Run Yes/No switch and its own sheet.
-  Open a workbook       continue with an input .xlsx (from this page or from the Excel template).
-  View results          look at a finished run (see below). The Results button in the top bar does the same.
+Three buttons on the opening page:
+  Start here: new model   a few plain-language steps: what you want to do, your data, settings, check, save and run.
+  Open a workbook         continue with an input .xlsx (from this page or from the Excel template); it opens at the Check step.
+  View results            look at a finished run (see below). The Results button in the top bar does the same.
+Two views, switched in the top bar once you have started:
+  Guided                  the step-by-step view that "Start here: new model" opens.
+  All sheets              every sheet at once; each tool has a Run Yes/No switch and its own sheet. Use it when you know what you need.
 
 Entering data: type, or copy cells in Excel and paste into the grid. Every sheet has a button for a blank Excel template
 (correct headers, pick-lists) and a button to import that sheet back. Yellow header = required. Click the (i) next to a column

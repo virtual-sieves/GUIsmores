@@ -13,7 +13,7 @@ authors:
   - family-names: Bresnahan
     given-names: Phil
     affiliation: "Department of Earth and Ocean Sciences, University of North Carolina Wilmington"
-    # orcid: add here if Phil Bresnahan has one (optional)
+    orcid: "https://orcid.org/0000-0001-9432-752X"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/virtual-sieves/GUIsmores"
 abstract: "A point-and-click front end for the R packages rbacon, clam, rplum, coffee, rice and rintcal. An Excel workbook is the input; a web page helps fill it in and check it; a launcher runs the models in R and writes results workbooks and figures."

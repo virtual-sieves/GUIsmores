@@ -15,7 +15,7 @@ FIRST TIME ON A NEW COMPUTER (about 20 minutes, mostly waiting)
     If Windows shows a blue "protected your PC" box: More info, then Run anyway.
     When it says Finished, a file check_report_<date>.txt appears in that folder.
  3. Open the folder 4_GUI and double-click GUIsmores.html (Chrome or Edge).
-    Choose "Guide me (beginner)", or pick a worked example from the opening page ("Example Lake" is a good first one).
+    Click "Start here: new model", or pick a worked example from the opening page ("Example Lake" is a good first one).
  4. On the last step ("Save and run"), click "Choose the My_Runs folder" and pick the My_Runs folder in this package.
     The page saves your workbook and a launcher called Run_<name>.bat there.
  5. Double-click Run_<name>.bat (in My_Runs). A black window shows progress; Bacon can take several minutes.

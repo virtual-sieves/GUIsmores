@@ -34,12 +34,18 @@ Features of the page and launcher:
 1. Get the files: click **Code**, then **Download ZIP**, and unzip into a folder with a short path and no spaces, for example `C:\GUIsmores`. Avoid OneDrive-synced folders.
 2. Install R if you do not have it (free, <https://cran.r-project.org>). [QUICKSTART.txt](QUICKSTART.txt) walks through it click by click.
 3. Double-click `0_Check_R\0_CHECK_R.bat`. It installs the R packages for you (no administrator rights needed) and runs three tiny test runs.
-4. Open `4_GUI\GUIsmores.html` in Chrome or Edge. Pick a worked example (for example "Example Lake") or choose "Guide me (beginner)".
+4. Open `4_GUI\GUIsmores.html` in Chrome or Edge. Pick a worked example (for example "Example Lake") or click "Start here: new model".
 5. On the last step, choose the `My_Runs` folder, then double-click the `Run_<name>.bat` the page saves there.
 
-More detail: [START_HERE.txt](START_HERE.txt), [QUICKSTART.txt](QUICKSTART.txt), [4_GUI/README_GUI.txt](4_GUI/README_GUI.txt), [2_R_Wrappers/README_RUN.txt](2_R_Wrappers/README_RUN.txt).
+### Which file should I read?
 
-Mac and Linux: the R code is not Windows-specific, but only Windows `.bat` launchers exist so far and nothing has been tested there.
+- [START_HERE.txt](START_HERE.txt): read this first. One page with the first-time steps, what is in each folder, and how to cite the R packages.
+- [QUICKSTART.txt](QUICKSTART.txt): for someone who has never used R. Installing R click by click, the one-time check, keeping versions steady, and a short Mac and Linux section.
+- [4_GUI/README_GUI.txt](4_GUI/README_GUI.txt): how to use the web page (entering data, model options, figures, results).
+- [2_R_Wrappers/README_RUN.txt](2_R_Wrappers/README_RUN.txt): what each setting does and what the R code writes. For maintainers and advanced users; you do not need it to run a model.
+- [KNOWN_LIMITS.txt](KNOWN_LIMITS.txt): what this version does not do yet.
+
+Mac and Linux: the R code is not Windows-specific, but only Windows `.bat` launchers exist so far. From Terminal, in the package folder, two commands do the same job: `Rscript 0_Check_R/check_r.R 0_Check_R` (the check) and `Rscript 2_R_Wrappers/run_model.R 2_R_Wrappers /path/to/your_workbook.xlsx` (a run). The page works in any recent Chrome or Edge, and the `.xlsx` it saves is the file to use (ignore the Windows launcher it also writes). This route is experimental and has had only limited testing; see the Mac and Linux section of [QUICKSTART.txt](QUICKSTART.txt).
 
 ## Tested with
 
@@ -83,7 +89,7 @@ GUIsmores is released under the [GNU General Public License v3.0 or later](LICEN
 
 GUIsmores exists because of Maarten Blaauw's R packages (clam, rbacon, rplum, coffee, rice and rintcal) and the calibration curves of the IntCal working groups. The name is a tribute to the food-themed names of those packages.
 
-Development note: the code, workbooks and documents in this repository were developed with the assistance of Claude (Anthropic) under the direction of the author, who reviewed and tested the results.
+Development note: the code, workbooks and documents in this repository were developed with the assistance of Claude (Anthropic) under the direction of the authors, who reviewed and tested the results.
 
 ## Author
 

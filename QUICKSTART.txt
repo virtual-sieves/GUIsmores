@@ -53,7 +53,7 @@ STEP 3. RUN THE CHECK (installs the packages)
 EVERY DAY USE
 -------------
   4. Open 4_GUI\GUIsmores.html by double-clicking it (Chrome or Edge). It works offline and nothing is uploaded.
-     New to the page? Choose "Guide me (beginner)". "Example Lake" on the opening page is a good first run: it is filled in for you.
+     New to the page? Click "Start here: new model". "Example Lake" on the opening page is a good first run: it is filled in for you.
      At the last step, choose the My_Runs folder of this package when asked. The page saves your workbook and a launcher there.
   5. Open My_Runs, find your folder, and double-click Run_<name>.bat. A black window shows progress. Bacon can take several
      minutes. Leave it open until it says Finished.

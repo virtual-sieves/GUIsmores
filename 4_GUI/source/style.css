@@ -141,3 +141,4 @@ table.rt tbody tr:nth-child(even){background:rgba(127,127,127,.07)}
 
 /* first-time help on the opening page */
 .firsttime{max-width:900px;margin:0 auto 18px;text-align:left;border:1px solid var(--divider);border-radius:8px;padding:8px 14px;background:var(--panel,transparent)}.firsttime summary{cursor:pointer;font-weight:600;color:var(--ink)}.firsttime p,.firsttime li{color:var(--mute);font-size:14px;line-height:1.5}.firsttime ol{margin:6px 0 6px 20px;padding:0}.firsttime li{margin:4px 0}.firsttime b{color:var(--ink)}
+.welcome .contbar{margin:0 0 20px;padding:16px 20px;border:2px solid var(--ok);border-radius:10px;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:10px}.welcome .contbar .contmsg{font-size:19px}.welcome .contbar .hint{font-size:14px}
