@@ -45,7 +45,7 @@ Features of the page and launcher:
 - [2_R_Wrappers/README_RUN.txt](2_R_Wrappers/README_RUN.txt): what each setting does and what the R code writes. For maintainers and advanced users; you do not need it to run a model.
 - [KNOWN_LIMITS.txt](KNOWN_LIMITS.txt): what this version does not do yet.
 
-Mac and Linux: the R code is not Windows-specific, but only Windows `.bat` launchers exist so far. From Terminal, in the package folder, two commands do the same job: `Rscript 0_Check_R/check_r.R 0_Check_R` (the check) and `Rscript 2_R_Wrappers/run_model.R 2_R_Wrappers /path/to/your_workbook.xlsx` (a run). The page works in any recent Chrome or Edge, and the `.xlsx` it saves is the file to use (ignore the Windows launcher it also writes). This route is experimental and has had only limited testing; see the Mac and Linux section of [QUICKSTART.txt](QUICKSTART.txt).
+Mac and Linux: the R code is not Windows-specific, but only Windows `.bat` launchers exist so far. From Terminal, in the package folder, two commands do the same job: `Rscript 0_Check_R/check_r.R 0_Check_R` (the check) and `Rscript 2_R_Wrappers/run_model.R 2_R_Wrappers My_Runs/Example_Lake/Example_Lake.xlsx` (a run; the page saves your workbook in a folder of its own name inside `My_Runs`, so use the path to your own `.xlsx` in place of the example). The page works in any recent Chrome or Edge, and the `.xlsx` it saves is the file to use (ignore the Windows launcher it also writes). This route has been run successfully on a Mac with the Example Lake example (one tester). It has not been tested on Linux or with the other examples, so treat it as experimental; see the Mac and Linux section of [QUICKSTART.txt](QUICKSTART.txt).
 
 ## Tested with
 

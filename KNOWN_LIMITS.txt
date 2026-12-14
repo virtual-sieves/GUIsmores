@@ -30,7 +30,9 @@ Not supported or limited in this version
  - Short package-default chains in coffee give effective-sample-size warnings; raise 'Number of MCMC iterations (its)' in Model_options.
 
 Not yet done
- - Mac and Linux launchers (only the Windows .bat launchers exist; the R code itself is not Windows-specific).
+ - Mac and Linux launchers (only the Windows .bat launchers exist; the R code itself is not Windows-specific). The Rscript
+   commands in README.md and QUICKSTART.txt have been run successfully on one Mac with the Example Lake example; Linux and the other
+   examples have not been tested.
  - A first run on a computer with no R installed, following QUICKSTART.txt, has not been done yet; please report anything that is unclear.
  - The text on the Guide_draft sheet of each results workbook is a draft.
  - Few real research cores have been run so far (the packages' own example cores were used for the checks).

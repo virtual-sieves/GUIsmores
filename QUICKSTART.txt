@@ -114,10 +114,13 @@ If you must report your versions (for a methods section)
 MAC AND LINUX
 -------------
   - The page (GUIsmores.html) works in any recent Chrome or Edge, on any system, and your workbook is a normal .xlsx file.
-  - The double-click launchers (.bat) are Windows only. GUIsmores has not been tested on Mac or Linux by its authors, so treat
-    this as experimental. Install R from https://cran.r-project.org, then open Terminal and, from the package folder, run
+  - The double-click launchers (.bat) are Windows only. The Rscript route below has been run successfully on a Mac with the
+    Example Lake example (one tester); it has not been tested on Linux or with the other examples, so treat it as experimental.
+    Install R from https://cran.r-project.org, then open Terminal and, from the package folder, run
          Rscript 0_Check_R/check_r.R 0_Check_R
-         Rscript 2_R_Wrappers/run_model.R 2_R_Wrappers /path/to/your_workbook.xlsx
+         Rscript 2_R_Wrappers/run_model.R 2_R_Wrappers My_Runs/Example_Lake/Example_Lake.xlsx
+    The page saves your workbook in a folder of its own name inside My_Runs, so replace the example path with the path to your
+    own .xlsx (a different location works too, as long as you give its path).
     Results appear in a Results folder beside the workbook, as on Windows. The page's "Save" step writes a Windows launcher you can
     ignore; the saved .xlsx is the file you need.
 
