@@ -259,7 +259,7 @@ plum_prepare <- function(ctx, iss, wb_path, pb, hooks = list()) {
 
 GUIDE_PLUM <- c(
   "DRAFT guide: how to read these results (rplum, Pb-210). This text is a placeholder and will be rewritten and reviewed before release.",
-  "Age_depth: for every output depth, rplum gives the median age and a probability interval (the interval named in Run_info), in cal BP = calendar years before 1950 C.E. For Pb-210 cores most ages are young, so the column 'Median as C.E./B.C.E.' is usually the easier one to read (a negative cal BP value is a year after 1950 C.E.).",
+  "Age_depth: for every output depth, rplum gives the median age and a probability interval (the interval named in Run_info), in cal BP = calendar years before AD 1950. For Pb-210 cores most ages are young, so the column 'Median as C.E./B.C.E.' is usually the easier one to read (a negative cal BP value is a year after AD 1950).",
   "rplum combines three kinds of information: the Pb-210 measurements, the fixed sampling date at the core surface, and any 14C or calendar-age dates in the Dates sheet. It fits a model of accumulation rate, Pb-210 influx and supported Pb-210 (Aquino-Lopez et al. 2018).",
   "Pb210_used: every Pb-210 row, the slice bottom depth that was given to rplum (rplum wants the bottom of each slice), and the role of the row: modeled (unsupported), tail point used to estimate supported Pb-210, or Ra-226 used as supported Pb-210.",
   "Pb210_results: posterior summaries of the Pb-210 influx and of the supported Pb-210 as reported by rplum, with the number of tail points that were used. Check them for plausibility; a very high posterior memory or a model that wanders away from the data means the run did not go well (run again, with a longer ssize or different priors).",
@@ -543,7 +543,7 @@ run_plum <- function(wb_path, outdir = NULL, hooks = list()) {
 
   # figures
   fig_title <- paste0(if (is.na(core_name)) core else core_name, " - rplum age-depth model")
-  ref_text <- paste0("cal BP = calendar years before 1950 C.E. (a negative value is a year after 1950 C.E.). Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
+  ref_text <- paste0("cal BP = calendar years before AD 1950 (a negative value is a year after AD 1950). Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
   figs <- character(); fig_err <- NULL
   figs <- fig_save(folder, paste0(core, "_rplum_age_depth_summary"), function() { draw_summary(ages, Dt2, 1, "cm", pp$prob, fig_title, ref_text, model_label = "rplum median", pb_range = c(min(P$top_cm), max(P$bottom_cm))) }, 10, 6.5, iss, inplace_legend = TRUE)
   pfigs <- if (has_dates) make_date_panels(folder, core, "rplum", Dt2, cr, pp$prob, paste0(if (is.na(core_name)) core else core_name, " - rplum dates, one panel per date"), ref_text, "rplum model", "samples",
@@ -565,7 +565,7 @@ run_plum <- function(wb_path, outdir = NULL, hooks = list()) {
   ri("Software", "rplum", vers("rplum")); ri("Software", "rbacon", vers("rbacon")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
   ri("Software", "GUIsmores wrapper", "v0 draft (rplum)")
   ri("Software", "rplum/rbacon compatibility bridge used", if (shim_used) "yes" else "no", if (shim_used) "reading the dates file only; see Warnings" else "")
-  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before 1950 C.E.; B.C.E./C.E. and BP are different scales and are never treated as equal")
+  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "Age scale of rplum output", "cal BP (BCAD = FALSE)", "passed explicitly; rplum 1.1.0's own default is BC/AD. A C.E./B.C.E. column is added to Age_depth")
   ri("Time scales", "Pb-210 sampling date (C.E.)", pp$sdate, paste0("fixed at the core surface = ", fmt_num(round(1950 - pp$sdate, 2)), " cal BP"))
   if (has_dates) { nconv <- sum(Dt$conversion != "none"); ri("Time scales", "Dates converted by the tool", nconv, "see 'Conversion applied' in Dates_used") }

@@ -304,7 +304,7 @@ build_date_summary <- function(Dt2, rngs, prob) {
   out
 }
 DATE_SUMMARY_FOOTNOTES <- function(prob, curves, rice_ver, errmodel, model = "Bacon") c(
-  "cal BP = calendar years before 1950 C.E.",
+  "cal BP = calendar years before AD 1950.",
   paste0("Depth is the sample midpoint in cm (converted from the workbook's depth unit and position; see Dates_used)."),
   paste0("Calibrated with rice ", rice_ver, " (caldist) with the ", errmodel, " error model chosen in Settings (Normal = as CALIB, OxCal and clam; Student-t = as Bacon and rplum use internally", if (model == "Bacon") "; the Bacon age-depth model itself always uses Student-t" else if (model == "rplum") "; the rplum age-depth model itself always uses Student-t" else if (model == "coffee") "; the same choice was passed to coffee, so the model and this table use the same error model" else "; the same choice was passed to clam, so the age-depth model and this table use the same error model", ") and the curve named in each row (curves in this run: ", paste(curves, collapse = ", "), "). Calendar-age rows are not calibrated."),
   paste0("Calibrated age range: the ", round(100 * prob), "% highest-probability range(s) of the calibrated distribution, youngest first."),
@@ -413,7 +413,7 @@ draw_summary <- function(ages, Dt, f_depth, unit, prob, title, ref_text, model_l
   }
   op <- par(mar = c(5 + (if (is.null(cut_note)) 0 else 0.9), 5, 4, 2)); on.exit(par(op))
   cm <- fig_fit(title, 1.2, if (is.null(title_avail)) par("din")[1] * 0.95 else title_avail, font = 2)
-  age_lab <- "Age (cal BP = years before 1950 C.E.)"; dep_lab <- paste0("Depth (", unit, ")")
+  age_lab <- "Age (cal BP = years before AD 1950)"; dep_lab <- paste0("Depth (", unit, ")")
   if (!sw) {
     plot(NA, xlim = xl, ylim = rev(yl), xlab = age_lab, ylab = dep_lab, main = title, cex.main = cm, axes = FALSE, xaxs = fig_axs("age"), yaxs = fig_axs("dep"))
     fig_axes(xl, rev(yl))   # las = 1: y tick labels horizontal, in line with the x tick labels (Chad, 2026-10-12)
@@ -465,9 +465,12 @@ draw_summary <- function(ages, Dt, f_depth, unit, prob, title, ref_text, model_l
     else rect(pb_range[1] / f_depth, xl[1], pb_range[2] / f_depth, xl[1] + 0.012 * diff(xl), col = fcol("main"), border = NA)
   }
   has_dates <- any(inc & ok)
-  leg_text <- c(paste0(model_label, " and ", round(100 * prob), "% interval"), if (has_dates) "included dates (calibrated range)", if (length(i0)) "excluded dates (not in the model)", if (!is.null(pb_range)) "depths with Pb-210 measurements")
-  leg_col <- c(fcol("fg"), if (has_dates) fcol("good"), if (length(i0)) fcol("bad"), if (!is.null(pb_range)) fcol("main"))
-  leg_lwd <- c(2, if (has_dates) 4, if (length(i0)) 4, if (!is.null(pb_range)) 6)
+  # the model line and the shaded interval get their own entries (a line, and a square in the interval's own color), so the interval is not read as part of the line's symbol
+  leg_text <- c(model_label, paste0(round(100 * prob), "% interval"), if (has_dates) "included dates (calibrated range)", if (length(i0)) "excluded dates (not in the model)", if (!is.null(pb_range)) "depths with Pb-210 measurements")
+  leg_col <- c(fcol("fg"), fcol("fill", 0.5), if (has_dates) fcol("good"), if (length(i0)) fcol("bad"), if (!is.null(pb_range)) fcol("main"))
+  leg_lwd <- c(2, 1, if (has_dates) 4, if (length(i0)) 4, if (!is.null(pb_range)) 6)
+  leg_lty <- c(1, NA, if (has_dates) 1, if (length(i0)) 1, if (!is.null(pb_range)) 1)
+  leg_pch <- c(NA, 15, if (has_dates) NA, if (length(i0)) NA, if (!is.null(pb_range)) NA)
   bars <- data.frame(a0 = Dt$cal_from[which(ok)], a1 = Dt$cal_to[which(ok)], p = d[which(ok)])
   pbr <- if (is.null(pb_range)) NULL else if (!sw) list(x = c(xl[1], xl[1] + 0.012 * diff(xl)), y = sort(pb_range / f_depth)) else list(x = sort(pb_range / f_depth), y = c(xl[1], xl[1] + 0.012 * diff(xl)))
   # the legend goes to the first corner (the usual one first) where it covers neither the model band, a date bar nor the Pb-210 bar
@@ -476,13 +479,13 @@ draw_summary <- function(ages, Dt, f_depth, unit, prob, title, ref_text, model_l
     thx <- abs(diff(grconvertX(c(0, 0.07), "inches", "user"))); cly <- 0.35 * abs(graphics::strheight("M", cex = 0.7))
     cors <- unique(c(leg_pos, "topleft", "topright", "bottomright", "bottomleft"))
     for (cn in cors) {
-      r <- tryCatch(graphics::legend(cn, bty = "n", cex = 0.8, inset = c(0.02, 0.02), legend = leg_text, col = leg_col, lwd = leg_lwd, plot = FALSE)$rect, error = function(e) NULL)
+      r <- tryCatch(graphics::legend(cn, bty = "n", cex = 0.8, inset = c(0.02, 0.02), legend = leg_text, col = leg_col, lwd = leg_lwd, lty = leg_lty, pch = leg_pch, pt.cex = 2, plot = FALSE)$rect, error = function(e) NULL)
       if (is.null(r)) break
       xr <- sort(c(r$left, r$left + r$w)); yr <- sort(c(r$top, r$top - r$h))
       if (!fig_rect_hits(xr, yr, sw, dep, lo, hi, bars, thx, cly, pbr)) { leg_pos <- cn; break }
     }
   }
-  lg <- flegend(leg_pos, bty = "n", cex = 0.8, inset = c(0.02, 0.02), legend = leg_text, col = leg_col, lwd = leg_lwd)
+  lg <- flegend(leg_pos, bty = "n", cex = 0.8, inset = c(0.02, 0.02), legend = leg_text, col = leg_col, lwd = leg_lwd, lty = leg_lty, pch = leg_pch, pt.cex = 2)
   if (length(i0)) {   # "excluded: <ID>" next to its own red bar, at a position that covers neither the model band, a date bar, the legend nor another label
     pl <- place_excluded_labels(paste0("excluded: ", Dt$lab[i0]), Dt$cal_from[i0], Dt$cal_to[i0], d[i0], sw, dep, lo, hi, bars, lg, cex = 0.7, age_edge = xl[1])
     for (k in seq_along(i0)) {
@@ -579,7 +582,7 @@ draw_panel_legend <- function(any_bad, any_over, any_best, prob, model_label) {
           lwd = c(NA, 4, NA, if (any_bad) 4, if (any_over) 1.6, if (any_over) 4, if (any_best) 1.6), pch = c(15, NA, 16, if (any_bad) NA, if (any_over) NA, if (any_over) 18, if (any_best) NA),
           lty = c(NA, 1, NA, if (any_bad) 1, if (any_over) 1, if (any_over) 1, if (any_best) 2), pt.cex = c(1.5, 1, 1, if (any_bad) 1, if (any_over) 1, if (any_over) 1.2, if (any_best) 1), x.intersp = 0.8, seg.len = 1.5)
 }
-PANEL_NOTE <- "Age (cal BP = years before 1950 C.E.). Each panel has its own age axis and density scale (probability per year, area = 1), so heights compare within a panel, not between panels."
+PANEL_NOTE <- "Age (cal BP = years before AD 1950). Each panel has its own age axis and density scale (probability per year, area = 1), so heights compare within a panel, not between panels."
 # tick labels for a probability-density axis: plain numbers, or E notation (5E-11, 1.5E-4) when the plain form would be long (more than 6 characters)
 fig_density_labels <- function(yt) {
   plain <- format(yt, scientific = FALSE, trim = TRUE)
@@ -741,7 +744,7 @@ build_dates_used <- function(Dt2, S, unit, model, cc_codes = NULL) {
 
 GUIDE_BACON <- c(
   "DRAFT guide: how to read these results (Bacon). This text is a placeholder and will be rewritten and reviewed before release.",
-  "Age_depth: for every output depth, Bacon gives the median age and a probability interval (the interval named in Run_info), all in cal BP = calendar years before 1950 C.E. A calendar-year label (C.E./B.C.E.) of the median is added for convenience.",
+  "Age_depth: for every output depth, Bacon gives the median age and a probability interval (the interval named in Run_info), all in cal BP = calendar years before AD 1950. A calendar-year label (C.E./B.C.E.) of the median is added for convenience.",
   "The interval is a model summary, not a measurement. It is wide where dates are sparse, imprecise or in conflict, and wider still where Bacon extrapolates beyond the dated depths.",
   "Dates_used: every row of the Dates sheet, including excluded ones, with the age scale conversion, the curve and reservoir offset actually used, and the calibrated range (best-effort, see its note column).",
   "Excluded dates are shown on the figure and listed in Dates_used but were not given to Bacon.",
@@ -1012,7 +1015,7 @@ run_bacon <- function(wb_path, outdir = NULL, hooks = list()) {
 
   # figures
   fig_title <- paste0(if (is.na(core_name)) core else core_name, " - Bacon age-depth model")
-  ref_text <- paste0("cal BP = calendar years before 1950 C.E. Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
+  ref_text <- paste0("cal BP = calendar years before AD 1950. Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
   ages_for_plot <- ages
   figs <- character()
   fig_err <- NULL
@@ -1035,7 +1038,7 @@ run_bacon <- function(wb_path, outdir = NULL, hooks = list()) {
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "rbacon", vers("rbacon")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
   ri("Software", "GUIsmores wrapper", "v0 draft (Bacon)")
-  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before 1950 C.E.; B.C.E./C.E. and BP are different scales and are never treated as equal")
+  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "B.C.E. convention", "no year 0", "cal BP = 1949 + B.C.E. number; cal BP = 1950 - C.E. year; cal BP = b2k - 50")
   nconv <- sum(Dt$conversion != "none"); ri("Time scales", "Dates converted by the tool", nconv, "see 'Conversion applied' in Dates_used")
   ri("Depths", "Depth unit entered", unit); ri("Depths", "Depth position entered", sget(S, "Depth position"), "converted to the sample midpoint in cm (see Dates_used)")

@@ -188,7 +188,7 @@ check_curve_range <- function(bp, Dt, iss) {
 
 GUIDE_CLAM <- c(
   "DRAFT guide: how to read these results (clam). This text is a placeholder and will be rewritten and reviewed before release.",
-  "Age_depth: for every output depth, clam gives a best age and a probability interval (the interval named in Run_info), all in cal BP = calendar years before 1950 C.E. The best age is the weighted average of all the age-depth curves clam fit (its est = 1). A calendar-year label (C.E./B.C.E.) is added for convenience.",
+  "Age_depth: for every output depth, clam gives a best age and a probability interval (the interval named in Run_info), all in cal BP = calendar years before AD 1950. The best age is the weighted average of all the age-depth curves clam fit (its est = 1). A calendar-year label (C.E./B.C.E.) is added for convenience.",
   "clam works in two steps: every date is calibrated, then an age-depth curve of the chosen type (Run_info) is fit many times through ages sampled from the calibrated dates. The interval comes from the spread of those curves. It is a model summary, not a measurement, and it says nothing about whether the chosen model type suits your sediment.",
   "Unlike Bacon, clam does not know about accumulation rates or memory; it can produce age reversals. Run_info lists how many of the curves clam fit were thrown away for reversals. If clam reports 'too many models with age reversals', choose another model type or check the dates.",
   "Dates_used: every row of the Dates sheet, including excluded ones, with the age scale conversion, the curve and reservoir offset actually used, and the calibrated range. Excluded dates are drawn in red on both figures and were not used by the model.",
@@ -331,7 +331,7 @@ run_clam <- function(wb_path, outdir = NULL, hooks = list()) {
 
   # figures (summary figure: same drawing code as Bacon)
   fig_title <- paste0(if (is.na(core_name)) core else core_name, " - clam age-depth model (", names(CLAM_TYPES)[bp$type], ")")
-  ref_text <- paste0("cal BP = calendar years before 1950 C.E. Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
+  ref_text <- paste0("cal BP = calendar years before AD 1950. Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
   figs <- character(); fig_err <- NULL
   figs <- fig_save(folder, paste0(core, "_clam_age_depth_summary"), function() { draw_summary(ages[, c("depth_cm", "min", "max", "best")], Dt2, 1, "cm", bp$prob, fig_title, ref_text, model_label = "clam best age") }, 10, 6.5, iss, inplace_legend = TRUE)
   pfigs <- make_date_panels(folder, core, "clam", Dt2, cr, bp$prob, paste0(if (is.na(core_name)) core else core_name, " - clam dates, one panel per date"), ref_text, "clam", "interval", iss, ages = ages,
@@ -351,7 +351,7 @@ run_clam <- function(wb_path, outdir = NULL, hooks = list()) {
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "clam", vers("clam")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
   ri("Software", "GUIsmores wrapper", "v0 draft (clam)")
-  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before 1950 C.E.; B.C.E./C.E. and BP are different scales and are never treated as equal")
+  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "B.C.E. convention", "no year 0", "cal BP = 1949 + B.C.E. number; cal BP = 1950 - C.E. year; cal BP = b2k - 50")
   ri("Time scales", "Dates converted by the tool", sum(Dt$conversion != "none"), "see 'Conversion applied' in Dates_used")
   ri("Depths", "Depth unit entered", unit); ri("Depths", "Depth position entered", sget(S, "Depth position"), "converted to the sample midpoint in cm (see Dates_used)")

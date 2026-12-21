@@ -326,7 +326,7 @@ draw_strat_summary <- function(O, M, Dall, rngs_all, prob, title, ref_text, pos_
   xl <- fig_axis_lim(xl, "age", "age")   # Settings: Figure age axis rows; the position axis keeps automatic limits (positions are as entered, not necessarily cm)
   lab_top <- xl[2]   # the rotated labels hang from here
   if (sw && identical(xl, xl0)) xl[2] <- xl[2] + 0.4 * diff(xl)   # age on y with automatic limits: a band of headroom above the labels so the legend (top left) does not cover them
-  age_lab <- "Age (cal BP = years before 1950 C.E.)"
+  age_lab <- "Age (cal BP = years before AD 1950)"
   if (!sw) {
     plot(NA, xlim = xl, ylim = rev(yl), xlab = age_lab, ylab = pos_label, main = title, cex.main = fig_fit(title, 1.2, par("din")[1] * 0.95, font = 2), axes = FALSE, xaxs = fig_axs("age"))
     fig_axes(xl, rev(yl), y_at = if (length(up) <= 25) up else pretty(up), depth_y = FALSE)
@@ -411,7 +411,7 @@ draw_strat_summary <- function(O, M, Dall, rngs_all, prob, title, ref_text, pos_
 
 GUIDE_COFFEE_STRAT <- c(
   "DRAFT guide: how to read these results (coffee, sequence). This text is a placeholder and will be rewritten and reviewed before release.",
-  "Modeled_ages: for every dated row and every undated level, the age coffee gives after forcing the order of the sequence (younger above older), as median, a probability interval (the interval named in Run_info; equal-tailed: the same chance of lying below the lower limit as above the upper), mean and mode, all in cal BP = calendar years before 1950 C.E., plus a C.E./B.C.E. label of the median.",
+  "Modeled_ages: for every dated row and every undated level, the age coffee gives after forcing the order of the sequence (younger above older), as median, a probability interval (the interval named in Run_info; equal-tailed: the same chance of lying below the lower limit as above the upper), mean and mode, all in cal BP = calendar years before AD 1950, plus a C.E./B.C.E. label of the median.",
   "The last column is a fit check: the share of the model's ages that lie inside the date's own calibrated range. A low value means the order constraint pulled the age away from what the date alone says; look at that date in Rows_used.",
   "Undated levels have no date of their own: their ages come only from the dates above and below, so their intervals are wide.",
   "Gaps: an exact gap forces the two dated rows beside it to be exactly that many years apart. A normal gap says the length is about the mean entered, give or take the standard deviation entered: it is a prior, so the dates can pull the modeled length away from it. The Gaps sheet repeats what was entered and what the model produced (for an exact gap they should agree; for a normal gap it shows how far the dates moved the length).",
@@ -609,7 +609,7 @@ run_coffee_strat <- function(wb_path, outdir = NULL, hooks = list()) {
 
   # figures
   fig_title <- paste0(if (is.na(core_name)) core else core_name, " - coffee sequence model")
-  ref_text <- paste0("cal BP = calendar years before 1950 C.E. Position is the order number entered in the Strat sheet. Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
+  ref_text <- paste0("cal BP = calendar years before AD 1950. Position is the order number entered in the Strat sheet. Excluded dates are shown in ", fig_bad_name(), " and were not used by the model.")
   figs <- character(); fig_err <- NULL
   Mfig <- M
   figs <- fig_save(folder, paste0(core, "_coffee_strat_summary"), function() { draw_strat_summary(O, Mfig, Dall2, rngs, cs$prob, fig_title, ref_text) }, 10, 7.5, iss, inplace_legend = TRUE)
@@ -627,7 +627,7 @@ run_coffee_strat <- function(wb_path, outdir = NULL, hooks = list()) {
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "coffee", vers("coffee")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
   ri("Software", "GUIsmores wrapper", "v0 draft (coffee)")
-  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before 1950 C.E.; B.C.E./C.E. and BP are different scales and are never treated as equal")
+  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "B.C.E. convention", "no year 0", "cal BP = 1949 + B.C.E. number; cal BP = 1950 - C.E. year; cal BP = b2k - 50")
   ri("Time scales", "Dates converted by the tool", sum(R$rtype == "Date" & R$conversion != "none"), "see 'Conversion applied' in Rows_used")
   ri("Positions", "Meaning of Position", "an order number", "taken as entered (smallest = top); no unit conversion; used only for the order and for the figure")
@@ -786,7 +786,7 @@ draw_rings_summary <- function(P, M, best, curve, prob, step, title, ref_text) {
   if (!is.null(curve)) { ci <- which(curve[, 1] >= xl[1] & curve[, 1] <= xl[2]); yr14 <- c(yr14, curve[ci, 2] - curve[ci, 3], curve[ci, 2] + curve[ci, 3]) }
   yl14 <- range(yr14); yl14[2] <- yl14[2] + 0.14 * diff(yl14)   # a band of headroom above the data for the legend (top right)
   plot(NA, xlim = xl, ylim = yl14, xlab = "", ylab = "14C age (14C yr BP)", main = title, cex.main = fig_fit(title, 1.2, par("din")[1] * 0.95, font = 2), bty = "l", las = 1)
-  title(xlab = "Age (cal BP = years before 1950 C.E.)", line = 2.6)
+  title(xlab = "Age (cal BP = years before AD 1950)", line = 2.6)
   if (!is.null(curve) && length(ci)) { polygon(c(curve[ci, 1], rev(curve[ci, 1])), c(curve[ci, 2] - curve[ci, 3], rev(curve[ci, 2] + curve[ci, 3])), col = fcol("good", 0.3), border = NA); lines(curve[ci, 1], curve[ci, 2], col = fcol("good", 0.9)) }
   xs <- best - M$ring
   segments(xs, M$age_used - M$err_used, xs, M$age_used + M$err_used, lwd = 2, col = fcol("fg"))
@@ -806,7 +806,7 @@ draw_rings_summary <- function(P, M, best, curve, prob, step, title, ref_text) {
 
 GUIDE_COFFEE_RINGS <- c(
   "DRAFT guide: how to read these results (coffee, tree rings / wiggle-match). This text is a placeholder and will be rewritten and reviewed before release.",
-  "The tree's radiocarbon dates sit at known distances apart (the ring numbers). coffee slides that pattern along the calibration curve and finds the calendar age of the innermost ring (ring 0) at which the pattern fits best. Match_summary gives that age as a best value (the mode), mean, median and probability range(s), in cal BP = calendar years before 1950 C.E., with C.E./B.C.E. labels.",
+  "The tree's radiocarbon dates sit at known distances apart (the ring numbers). coffee slides that pattern along the calibration curve and finds the calendar age of the innermost ring (ring 0) at which the pattern fits best. Match_summary gives that age as a best value (the mode), mean, median and probability range(s), in cal BP = calendar years before AD 1950, with C.E./B.C.E. labels.",
   "If the result has more than one separate range, the wiggles of the curve allow more than one fit: the tree's age is ambiguous, and the single best value should not be quoted alone.",
   "Ring_ages gives the age of every ring that was dated (ring 0's age minus the ring number), with the range, a fit check (the share of the model's ages inside the date's own calibrated range) and the offset (how many standard deviations the date lies from the calibration curve at the best age; above 2 deserves a look).",
   "Date_summary lists every date as calibrated on its own, in the layout of a published radiocarbon table. Posterior holds the full probability curve of ring 0's age.",
@@ -957,7 +957,7 @@ run_coffee_rings <- function(wb_path, outdir = NULL, hooks = list()) {
 
   # figures
   fig_title <- paste0(if (is.na(core_name)) core else core_name, " - coffee tree-ring wiggle-match")
-  ref_text <- "cal BP = calendar years before 1950 C.E. Ring 0 is the innermost ring; ring numbers increase outward (toward younger wood)."
+  ref_text <- "cal BP = calendar years before AD 1950. Ring 0 is the innermost ring; ring numbers increase outward (toward younger wood)."
   ccm <- tryCatch((hooks$ccurve %||% rintcal::ccurve)(rp$cc, FALSE), error = function(e) NULL)
   figs <- character(); fig_err <- NULL
   figs <- fig_save(folder, paste0(core, "_coffee_rings_summary"), function() { draw_rings_summary(P, M, best, ccm, cs$prob, step, fig_title, ref_text) }, 10, 9, iss)
@@ -984,7 +984,7 @@ run_coffee_rings <- function(wb_path, outdir = NULL, hooks = list()) {
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "coffee", vers("coffee")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
   ri("Software", "GUIsmores wrapper", "v0 draft (coffee)")
-  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before 1950 C.E.; B.C.E./C.E. and BP are different scales and are never treated as equal")
+  ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "B.C.E. convention", "no year 0", "cal BP = 1949 + B.C.E. number; cal BP = 1950 - C.E. year")
   ri("Time scales", "Dates converted by the tool", sum(R$conversion != "none"), "see 'Conversion applied' in Rows_used")
   ri("Calibration", "Default curve (Settings)", sget(S, "Default calibration curve")); ri("Calibration", "Curve used for the match", rp$curve, paste0("coffee curve code ", rp$cc, "; one curve for the whole tree"))
