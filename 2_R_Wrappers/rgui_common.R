@@ -4,7 +4,7 @@
 # reported with the sheet, column letter and row, and how to fix them.
 
 RGUI_SCHEMA     <- "0.1-draft"
-RGUI_VERSION    <- "0.1"   # GUIsmores version shown in Run_info
+RGUI_VERSION    <- "0.1.0" # GUIsmores version shown in Run_info
 RGUI_CURVES     <- c("IntCal20", "IntCal13", "IntCal09", "IntCal04", "IntCal98",
                      "Marine20", "Marine13", "Marine09", "Marine04", "Marine98",
                      "SHCal20", "SHCal13")
@@ -1125,7 +1125,7 @@ RGUI_CITES <- list(
 cite_info_list <- function(key) {
   cc <- RGUI_CITES[[key]]; if (is.null(cc)) return(list())
   one <- function(item, val, note = "") data.frame(Section = "How to cite", Item = item, Value = val, Note = note, stringsAsFactors = FALSE)
-  d <- rbind(one("GUIsmores", paste0("GUIsmores version ", RGUI_VERSION, " (GUI Simplification for Models Of Radioisotope-dated Environmental Samples; student prototype, not a published program)"),
+  d <- rbind(one("GUIsmores", paste0("GUIsmores version ", RGUI_VERSION, " (GUI Simplification for Models Of Radioisotope-dated Environmental Samples; free, open-source software under GPL-3.0-or-later)"),
                  "It runs the R package named below; please cite that package and the paper that describes the model."),
              one("Model that ran", cc$model, ""),
              one("Paper to cite", cc$ref, "the paper that describes the model"),

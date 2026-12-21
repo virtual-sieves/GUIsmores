@@ -1037,7 +1037,7 @@ run_bacon <- function(wb_path, outdir = NULL, hooks = list()) {
   ri("Software", "R", R.version.string); ri("Software", "Platform", R.version$platform)
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "rbacon", vers("rbacon")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
-  ri("Software", "GUIsmores wrapper", "v0 draft (Bacon)")
+  ri("Software", "GUIsmores wrapper", "version 0.1.0 (Bacon)")
   ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "B.C.E. convention", "no year 0", "cal BP = 1949 + B.C.E. number; cal BP = 1950 - C.E. year; cal BP = b2k - 50")
   nconv <- sum(Dt$conversion != "none"); ri("Time scales", "Dates converted by the tool", nconv, "see 'Conversion applied' in Dates_used")

@@ -350,7 +350,7 @@ run_clam <- function(wb_path, outdir = NULL, hooks = list()) {
   ri("Software", "R", R.version.string); ri("Software", "Platform", R.version$platform)
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "clam", vers("clam")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
-  ri("Software", "GUIsmores wrapper", "v0 draft (clam)")
+  ri("Software", "GUIsmores wrapper", "version 0.1.0 (clam)")
   ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "B.C.E. convention", "no year 0", "cal BP = 1949 + B.C.E. number; cal BP = 1950 - C.E. year; cal BP = b2k - 50")
   ri("Time scales", "Dates converted by the tool", sum(Dt$conversion != "none"), "see 'Conversion applied' in Dates_used")

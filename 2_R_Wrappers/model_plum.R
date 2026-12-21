@@ -563,7 +563,7 @@ run_plum <- function(wb_path, outdir = NULL, hooks = list()) {
   ri("Software", "R", R.version.string); ri("Software", "Platform", R.version$platform)
   rows <- c(rows, fig_run_info_list())   # the figure settings actually used
   ri("Software", "rplum", vers("rplum")); ri("Software", "rbacon", vers("rbacon")); ri("Software", "rice", vers("rice")); ri("Software", "rintcal", vers("rintcal")); ri("Software", "openxlsx", vers("openxlsx"))
-  ri("Software", "GUIsmores wrapper", "v0 draft (rplum)")
+  ri("Software", "GUIsmores wrapper", "version 0.1.0 (rplum)")
   ri("Software", "rplum/rbacon compatibility bridge used", if (shim_used) "yes" else "no", if (shim_used) "reading the dates file only; see Warnings" else "")
   ri("Time scales", "Reference year for BP", "1950 C.E.", "14C BP and cal BP are years before AD 1950; B.C.E./C.E. and BP are different scales and are never treated as equal")
   ri("Time scales", "Age scale of rplum output", "cal BP (BCAD = FALSE)", "passed explicitly; rplum 1.1.0's own default is BC/AD. A C.E./B.C.E. column is added to Age_depth")
