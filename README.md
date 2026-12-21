@@ -83,11 +83,11 @@ Open an issue and choose the bug-report template. Please attach the `PROBLEMS_<d
 
 ## License
 
-GUIsmores is released under the [GNU General Public License v3.0 or later](LICENSE). The page bundles ExcelJS (MIT license); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The R packages that GUIsmores calls are installed separately from CRAN under their own licenses and are not part of this repository.
+Copyright (C) 2026 Chad Lane and Phil Bresnahan. GUIsmores is released under the [GNU General Public License v3.0 or later](LICENSE). The page bundles ExcelJS (MIT license); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The R packages that GUIsmores calls are installed separately from CRAN under their own licenses and are not part of this repository.
 
 ## Acknowledgments
 
-GUIsmores exists because of Maarten Blaauw's R packages (clam, rbacon, rplum, coffee, rice and rintcal) and the calibration curves of the IntCal working groups. The name is a tribute to the food-themed names of those packages.
+GUIsmores exists because of Maarten Blaauw's R packages (clam, rbacon, rplum, coffee, rice and rintcal) and the calibration curves of the IntCal working groups. The name is a tribute to the food-themed names of those packages. We also thank Maarten Blaauw for reviewing earlier drafts of the manuscript and of the software and for useful, constructive comments and advice.
 
 Development note: the code, workbooks and documents in this repository were developed with the assistance of Claude (Anthropic) under the direction of the authors, who reviewed and tested the results.
 

@@ -2,7 +2,7 @@
 
 All notable changes are listed here, newest first.
 
-## [0.1.0] - <<CONFIRM: release date>> (pre-release)
+## [0.1.0] - 2026-12-21 (pre-release)
 
 First public release of the student prototype.
 
