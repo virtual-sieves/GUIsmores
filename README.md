@@ -4,6 +4,8 @@
 
 # GUIsmores
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530454.svg)](https://doi.org/10.5281/zenodo.25530454)
+
 **GUI Simplification for Models Of Radioisotope-dated Environmental Samples** (say "gooey s'mores")
 
 GUIsmores is a point-and-click front end for the R packages by Maarten Blaauw that build radiocarbon and <sup>210</sup>Pb age models and calibrate radiocarbon dates. You fill in an Excel workbook (the included web page helps you fill it in and check it), double-click a launcher, and R runs the model and writes a results workbook and figures. You do not need to write R code.
