@@ -3,6 +3,7 @@ message: "If you use GUIsmores, please cite it as below, and also cite the R pac
 title: "GUIsmores: GUI Simplification for Models Of Radioisotope-dated Environmental Samples"
 type: software
 version: 0.1.0
+doi: 10.5281/zenodo.25530454
 date-released: 2026-12-21
 authors:
   - family-names: Lane
