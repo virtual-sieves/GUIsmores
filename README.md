@@ -77,7 +77,7 @@ To rebuild the page from its source, see `4_GUI/source/build_gui.py`.
 
 ## Citing
 
-Please cite the R packages that did the work (the `Run_info` sheet of each results workbook lists the versions) and the model papers. The list of references is in [START_HERE.txt](START_HERE.txt). To cite GUIsmores itself, use the **Cite this repository** button on GitHub (from [CITATION.cff](CITATION.cff)). A journal article describing GUIsmores is in preparation; this section will be updated when it is published.
+Please cite the R packages that did the work (the `Run_info` sheet of each results workbook lists the versions) and the model papers. The list of references is in [START_HERE.txt](START_HERE.txt). To cite GUIsmores itself, use: Lane CS and Bresnahan PJ (2026) GUIsmores: GUI simplification for models of radioisotope-dated environmental samples [software, version 0.1.0]. Zenodo. <https://doi.org/10.5281/zenodo.25530454>. The **Cite this repository** button on GitHub gives the same citation in other formats.
 
 ## Getting help and reporting problems
 
